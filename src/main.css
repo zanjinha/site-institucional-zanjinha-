@@ -1,0 +1,360 @@
+/* Global styles - Theme, font, utilities, animations and global components */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  :root {
+    color-scheme: light;
+    /* Zanjinha warm artisanal palette */
+    /* Creme #FAF6F0 -> 38 43% 96% */
+    --background: 38 43% 96%;
+    /* Texto primário #4A3B32 -> 24 20% 25% */
+    --foreground: 24 20% 25%;
+
+    --card: 38 50% 98%;
+    --card-foreground: 24 20% 25%;
+
+    --popover: 38 50% 98%;
+    --popover-foreground: 24 20% 25%;
+
+    /* Terracota #D97B61 -> 13 62% 61% */
+    --primary: 13 62% 61%;
+    --primary-foreground: 38 43% 96%;
+
+    /* Blush suave #F2C4B8 -> 12 69% 83% */
+    --secondary: 12 69% 83%;
+    --secondary-foreground: 24 20% 25%;
+
+    /* Muted terroso */
+    --muted: 33 24% 91%;
+    /* Texto secundário #8A7368 -> 20 14% 47% */
+    --muted-foreground: 20 14% 47%;
+
+    /* Verde sálvia #A8C3A0 -> 106 24% 70% */
+    --accent: 106 24% 70%;
+    --accent-foreground: 24 20% 25%;
+
+    /* Erro #C05656 -> 0 45% 55% */
+    --destructive: 0 45% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borda suave #E5D6CD -> 23 29% 85% */
+    --border: 23 29% 85%;
+    --input: 23 29% 85%;
+    --ring: 13 62% 61%;
+
+    --radius: 1rem;
+
+    /* Terracota escuro / footer #6B4F43 */
+    --dark-warm: 19 23% 34%;
+    --dark-warm-foreground: 38 43% 96%;
+
+    /* Sucesso #6FA08C -> 155 21% 53% */
+    --success: 155 21% 53%;
+
+    --sidebar-background: 38 43% 96%;
+    --sidebar-foreground: 24 20% 25%;
+    --sidebar-primary: 13 62% 61%;
+    --sidebar-primary-foreground: 38 43% 96%;
+    --sidebar-accent: 12 69% 83%;
+    --sidebar-accent-foreground: 24 20% 25%;
+    --sidebar-border: 23 29% 85%;
+    --sidebar-ring: 13 62% 61%;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --background: 24 20% 15%;
+    --foreground: 38 43% 96%;
+    --card: 24 20% 18%;
+    --card-foreground: 38 43% 96%;
+    --popover: 24 20% 18%;
+    --popover-foreground: 38 43% 96%;
+    --primary: 13 62% 65%;
+    --primary-foreground: 24 20% 15%;
+    --secondary: 19 23% 28%;
+    --secondary-foreground: 38 43% 96%;
+    --muted: 24 15% 24%;
+    --muted-foreground: 25 15% 70%;
+    --accent: 106 24% 45%;
+    --accent-foreground: 38 43% 96%;
+    --destructive: 0 50% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 24 15% 28%;
+    --input: 24 15% 28%;
+    --ring: 13 62% 65%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito Sans', sans-serif;
+  }
+
+  /* NEVER REMOVE THIS */
+  section[aria-label='Notifications alt+T'] {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+@layer utilities {
+  /* KEEP ALL THE ANIMATIONS CLASSES THAT ARE USED BELOW */
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-in-down {
+    from {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-out-up {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-out-down {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-down {
+    from {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes spotlight {
+    from {
+      opacity: 0;
+      transform: translate(-72%, -62%) scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -40%) scale(1);
+    }
+  }
+
+  .animate-accordion-down {
+    animation: accordion-down 0.2s ease-out;
+  }
+
+  .animate-accordion-up {
+    animation: accordion-up 0.2s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out;
+  }
+
+  .animate-fade-out {
+    animation: fade-out 0.5s ease-out;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out;
+  }
+
+  .animate-fade-in-down {
+    animation: fade-in-down 0.6s ease-out;
+  }
+
+  .animate-fade-out-up {
+    animation: fade-out-up 0.6s ease-out;
+  }
+
+  .animate-fade-out-down {
+    animation: fade-out-down 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out;
+  }
+
+  .animate-slide-down {
+    animation: slide-down 0.6s ease-out;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-spotlight {
+    animation: spotlight 2s ease forwards;
+  }
+
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-14px) rotate(2deg);
+    }
+  }
+
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.03);
+    }
+  }
+
+  @keyframes spin-slow {
+    0% {
+      transform: rotate(0deg);
+    }
+    50% {
+      transform: rotate(6deg);
+    }
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes bounce-gentle {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(6px);
+    }
+  }
+
+  .animate-float-slow {
+    animation: float-slow 6s ease-in-out infinite;
+  }
+
+  .animate-breathe {
+    animation: breathe 8s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 10s ease-in-out infinite;
+  }
+
+  .animate-bounce-gentle {
+    animation: bounce-gentle 2s ease-in-out infinite;
+  }
+}
+
+/* Reduced motion backstop */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-spin {
+    animation-duration: 1.5s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
