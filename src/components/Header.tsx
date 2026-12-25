@@ -74,12 +74,8 @@ export const Header: React.FC<HeaderProps> = ({ onOrderClick }) => {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
     setMobileMenuOpen(false)
-    // "Pedido" em um site estático = encomenda direta pelo WhatsApp
-    if (href === '#pedido') {
-      window.open(buildWhatsappLink(WHATSAPP_DEFAULT_MESSAGE), '_blank', 'noopener,noreferrer')
-      return
-    }
-    const targetId = href.replace('#', '')
+    // "Pedido" leva ao formulário de contato, como os demais itens do menu
+    const targetId = href === '#pedido' ? 'contato' : href.replace('#', '')
     const targetEl = document.getElementById(targetId)
     if (targetEl) {
       targetEl.scrollIntoView({ behavior: 'smooth' })
