@@ -1,164 +1,117 @@
 import React from 'react'
+import { Instagram, Facebook, Mail, MessageCircle } from 'lucide-react'
 import { StitchedHeart } from './StitchedHeart'
-import { Instagram, Mail, Phone, Heart } from 'lucide-react'
+import {
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  FACEBOOK_NAME,
+  FACEBOOK_URL,
+  EMAIL,
+  buildWhatsappLink,
+  WHATSAPP_DEFAULT_MESSAGE,
+} from '@/data/content'
 
 export const Footer: React.FC = () => {
-  const currentYear = new Date().getFullYear()
+  const handleNavClick = (id: string) => (e: React.MouseEvent) => {
+    e.preventDefault()
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   return (
-    <footer className="relative bg-[#6B4F43] text-[#FAF6F0] overflow-hidden">
-      {/* Organic Wavy SVG Top Border */}
-      <div className="absolute top-0 left-0 right-0 w-full overflow-hidden leading-none transform -translate-y-[98%] pointer-events-none">
-        <svg
-          viewBox="0 0 1200 120"
-          preserveAspectRatio="none"
-          className="relative block w-full h-10 sm:h-14 lg:h-16 text-[#6B4F43]"
-          fill="currentColor"
-        >
-          <path d="M0,0 C150,85 350,-35 500,45 C650,125 900,10 1200,50 L1200,120 L0,120 Z" />
-        </svg>
-      </div>
+    <footer className="bg-chocolate text-linho relative overflow-hidden">
+      {/* Trama decorativa no topo */}
+      <div aria-hidden="true" className="h-1.5 bg-trama-linha" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 pb-12 border-b border-[#FAF6F0]/15">
-          {/* Column 1: Brand message + Logo */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <span className="font-serif text-3xl font-medium tracking-tight text-[#FAF6F0]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+          {/* Marca */}
+          <div className="md:col-span-6 space-y-3">
+            <div className="flex items-center gap-3">
+              <StitchedHeart className="w-8 h-8 text-rosa" />
+              <span className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight">
                 Zanjinha
               </span>
-              <StitchedHeart className="w-5 h-5 text-blush" />
             </div>
-            <p className="font-script text-xl text-blush leading-tight">
-              Bonecas de pano feitas com amor, para guardar no coração.
-            </p>
-            <p className="text-sm text-[#FAF6F0]/80 leading-relaxed font-sans">
-              Um ateliê brasileiro que desacelera o tempo e transforma algodão puro, linhas e
-              memórias afetivas em companheiras de infância e aconchego.
+            <p className="font-script text-xl sm:text-2xl text-rosa-soft leading-snug">
+              Artesanato feito com carinho, detalhe por detalhe.
             </p>
           </div>
 
-          {/* Column 2: Quick Links */}
-          <div className="space-y-4">
-            <h3 className="font-serif text-lg font-semibold tracking-wide text-blush">Navegação</h3>
-            <ul className="space-y-2.5 text-sm font-sans" role="list">
-              <li>
-                <a
-                  href="#inicio"
-                  className="text-[#FAF6F0]/85 hover:text-blush transition-colors hover:translate-x-1 inline-block"
-                >
-                  Início
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#sobre"
-                  className="text-[#FAF6F0]/85 hover:text-blush transition-colors hover:translate-x-1 inline-block"
-                >
-                  Nossa história
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#colecao"
-                  className="text-[#FAF6F0]/85 hover:text-blush transition-colors hover:translate-x-1 inline-block"
-                >
-                  A coleção
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#atelie"
-                  className="text-[#FAF6F0]/85 hover:text-blush transition-colors hover:translate-x-1 inline-block"
-                >
-                  O nosso ateliê
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#depoimentos"
-                  className="text-[#FAF6F0]/85 hover:text-blush transition-colors hover:translate-x-1 inline-block"
-                >
-                  Depoimentos
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#contato"
-                  className="text-[#FAF6F0]/85 hover:text-blush transition-colors hover:translate-x-1 inline-block"
-                >
-                  Fazer um pedido
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 3: Contact details */}
-          <div className="space-y-4">
-            <h3 className="font-serif text-lg font-semibold tracking-wide text-blush">
-              Ateliê & Contato
+          {/* Navegação */}
+          <nav className="md:col-span-3 space-y-2.5" aria-label="Navegação do rodapé">
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-rosa-soft/80 mb-1">
+              Navegue
             </h3>
-            <ul className="space-y-3 text-sm font-sans" role="list">
-              <li>
-                <a
-                  href="https://wa.me/5511999998888?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20as%20bonecas%20Zanjinha"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 text-[#FAF6F0]/85 hover:text-blush transition-colors group"
-                >
-                  <Phone className="w-4 h-4 text-sage group-hover:scale-110 transition-transform" />
-                  <span>(11) 99999-8888 (WhatsApp)</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:contato@zanjinha.com.br"
-                  className="flex items-center gap-2.5 text-[#FAF6F0]/85 hover:text-blush transition-colors group"
-                >
-                  <Mail className="w-4 h-4 text-sage group-hover:scale-110 transition-transform" />
-                  <span>contato@zanjinha.com.br</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 text-[#FAF6F0]/85 hover:text-blush transition-colors group"
-                >
-                  <Instagram className="w-4 h-4 text-sage group-hover:scale-110 transition-transform" />
-                  <span>@zanjinha.bonecas</span>
-                </a>
-              </li>
-            </ul>
-            <p className="text-xs text-[#FAF6F0]/60 pt-1">
-              Atendimento de segunda a sexta, das 9h às 18h.
-            </p>
-          </div>
+            {[
+              { label: 'Início', id: 'inicio' },
+              { label: 'Sobre a Zanjinha', id: 'sobre' },
+              { label: 'Bonecas de Pano', id: 'bonecas' },
+              { label: 'Contato', id: 'contato' },
+            ].map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={handleNavClick(item.id)}
+                className="block text-sm text-linho/80 hover:text-white transition-colors w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rosa rounded-sm"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
 
-          {/* Column 4: Ethical & Craftsmanship manifesto */}
-          <div className="space-y-4">
-            <h3 className="font-serif text-lg font-semibold tracking-wide text-blush">
-              Produção Consciente
+          {/* Contato e redes */}
+          <div className="md:col-span-3 space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-rosa-soft/80 mb-1">
+              Fale com a gente
             </h3>
-            <p className="text-sm text-[#FAF6F0]/80 leading-relaxed font-sans">
-              Trabalhamos em pequena escala, com respeito ao tempo das mãos e à natureza. Nossas
-              embalagens são 100% recicláveis e livres de plásticos de uso único.
-            </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF6F0]/10 border border-[#FAF6F0]/20 text-xs text-blush">
-              <Heart className="w-3.5 h-3.5 fill-current text-terracotta" />
-              <span>Garantia de afeto e acabamento primoroso</span>
-            </div>
+
+            <a
+              href={buildWhatsappLink(WHATSAPP_DEFAULT_MESSAGE)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2.5 text-sm text-linho/80 hover:text-white transition-colors w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rosa rounded-sm"
+            >
+              <MessageCircle className="w-4 h-4 text-rosa-soft" aria-hidden="true" />
+              WhatsApp (64) 3623-4442
+            </a>
+
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2.5 text-sm text-linho/80 hover:text-white transition-colors w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rosa rounded-sm"
+            >
+              <Instagram className="w-4 h-4 text-rosa-soft" aria-hidden="true" />
+              {INSTAGRAM_HANDLE}
+            </a>
+
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2.5 text-sm text-linho/80 hover:text-white transition-colors w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rosa rounded-sm"
+            >
+              <Facebook className="w-4 h-4 text-rosa-soft" aria-hidden="true" />
+              {FACEBOOK_NAME}
+            </a>
+
+            <a
+              href={`mailto:${EMAIL}`}
+              className="flex items-center gap-2.5 text-sm text-linho/80 hover:text-white transition-colors w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rosa rounded-sm break-all"
+            >
+              <Mail className="w-4 h-4 text-rosa-soft shrink-0" aria-hidden="true" />
+              {EMAIL}
+            </a>
           </div>
         </div>
+      </div>
 
-        {/* Bottom bar: "Feito com carinho no Brasil" with tiny heart */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF6F0]/70 font-sans">
-          <p>© {currentYear} Zanjinha Artesanato. Todos os direitos reservados.</p>
-          <div className="flex items-center gap-1.5">
-            <span>Feito com carinho no Brasil</span>
-            <StitchedHeart className="w-4 h-4 text-terracotta inline-block" />
-          </div>
+      {/* Linha final */}
+      <div className="border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center">
+          <p className="text-xs sm:text-sm text-linho/70">
+            © 2026 | Zanjinha — Bonecas de pano artesanais.
+          </p>
         </div>
       </div>
     </footer>

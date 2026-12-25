@@ -1,3 +1,21 @@
+export const WHATSAPP_URL_BASE = 'https://wa.me/556436234442'
+
+export const buildWhatsappLink = (message: string) =>
+  `${WHATSAPP_URL_BASE}?text=${encodeURIComponent(message)}`
+
+export const WHATSAPP_DEFAULT_MESSAGE =
+  'Olá! Vim pelo site da Zanjinha e gostaria de conversar sobre as bonecas de pano.'
+
+export const WHATSAPP_DISPLAY = '(64) 3623-4442'
+
+export const EMAIL = 'zanjinhacriacoes@gmail.com'
+
+export const INSTAGRAM_HANDLE = '@bonecasdepanozanjinha'
+export const INSTAGRAM_URL = 'https://instagram.com/bonecasdepanozanjinha'
+
+export const FACEBOOK_NAME = 'Bonecas de Pano Zanjinha'
+export const FACEBOOK_URL = 'https://facebook.com/bonecasdepanozanjinha'
+
 export interface Product {
   id: string
   name: string
@@ -8,7 +26,6 @@ export interface Product {
   dimensions: string
   care: string
   image: string
-  badge?: string
   accentColor: string
 }
 
@@ -26,129 +43,124 @@ export interface AtelierStep {
   number: string
   title: string
   description: string
-  detail: string
   icon: 'scissors' | 'needle' | 'heart'
 }
 
 export const PRODUCTS: Product[] = [
   {
-    id: 'dona-rosa',
-    name: 'Dona Rosa',
-    subtitle: 'Vestidinho floral e trancinhas terracota',
-    shortDescription: 'Tecido de algodão cru, vestido com laço e bordados delicados feitos à mão.',
-    fullDescription:
-      'Dona Rosa é a personificação do carinho maternal. Confeccionada em tricoline 100% algodão pré-lavado, ela traz um charmoso vestido rodado com estampa floral vintage, gola em renda de algodão e sapatos bordados. Cada mecha de seus cabelos é fixada artesanalmente com fio de lã macia e antialérgica.',
-    materials: [
-      'Corpo em algodão cru 100% hipoalergênico',
-      'Enchimento siliconado reciclado de toque extra macio',
-      'Roupinhas removíveis em linho e tricoline premium',
-      'Cabelos em lã macia texturizada',
-      'Rosto bordado à mão livre com fios de algodão mercerizado',
-    ],
-    dimensions: 'Aproximadamente 42 cm de altura • 280g',
-    care: 'Higienização suave com pano úmido e sabão neutro. Não lavar na máquina. Secar à sombra sobre superfície plana.',
-    image: 'https://img.usecurling.com/p/800/800?q=rag+doll&color=orange',
-    badge: 'Mais querida',
-    accentColor: '#D97B61',
-  },
-  {
-    id: 'seu-miguel',
-    name: 'Seu Miguel',
-    subtitle: 'Macacãozinho de linho e boina artesanal',
-    shortDescription: 'Jardineira em tom terra, camisa xadrez em algodão suave e bolsinho frontal.',
-    fullDescription:
-      'Seu Miguel é inspirado na poesia da vida no campo e na infância livre. Veste um macacão artesanal de linho rústico com botões de madeira natural reaproveitada e uma boina charmosa. Suas bochechas rosadas recebem pigmento atóxico à base de cera de abelha.',
-    materials: [
-      'Tecido do corpo em algodão orgânico certificado',
-      'Macacão em linho natural puro com botões de coco',
-      'Cabelos curtos em lã penteada cor castanho',
-      'Enchimento siliconado fofo e lavável',
-    ],
-    dimensions: 'Aproximadamente 40 cm de altura • 270g',
-    care: 'Lavar à mão em água fria com sabão de coco. Secagem à sombra. As roupinhas podem ser passadas em temperatura branda.',
-    image: 'https://img.usecurling.com/p/800/800?q=teddy+bear+handmade&color=gray',
-    badge: 'Clássico',
-    accentColor: '#8A7368',
-  },
-  {
-    id: 'bebe-flor',
-    name: 'Bebê Flor',
-    subtitle: 'Primeira amiguinha de ninar em plush suave',
+    id: 'bonecas-rosas',
+    name: 'Bonecas Rosas',
+    subtitle: 'Clássica em tons de rosa antigo',
     shortDescription:
-      'Manta em plush de algodão, touquinha com orelhinhas e toque extra aconchegante.',
+      'A boneca de pano tradicional do ateliê, com vestidinho rosa e laço delicado.',
     fullDescription:
-      'Projetada especialmente para os primeiros meses de vida, a Bebê Flor não possui peças pequenas ou botões soltos. Todo o rostinho e os detalhes são bordados à mão com fios macios. Seu corpinho é maleável e feito para acalentar o soninho e os primeiros abraços.',
+      'A Bonecas Rosas é o coração do ateliê: corpo em algodão cru, cabelos de lã trançada e um vestidinho em tons de rosa antigo com laço costurado à mão. Cada rosto é bordado ponto a ponto, o que torna nenhuma boneca igual à outra.',
     materials: [
-      'Plush de algodão 100% orgânico respirável',
-      'Zero botões ou peças duras (total segurança infantil)',
-      'Enchimento ultra macio antiácaro',
-      'Fita de cetim acetinado suave ao tato',
+      'Corpo em algodão cru 100% macio',
+      'Vestido em tricoline com detalhes em renda',
+      'Cabelos em lã fiada à mão',
+      'Enchimento em fibra siliconada antialérgica',
+      'Rosto bordado à mão com fio de algodão',
     ],
-    dimensions: 'Aproximadamente 32 cm de altura • 190g',
-    care: 'Pode ser higienizada em saquinho protetor para roupas delicadas em ciclo super suave, com sabão infantil.',
-    image: 'https://img.usecurling.com/p/800/800?q=baby+toy+handmade&color=pink',
-    badge: 'Ideal para bebês',
-    accentColor: '#F2C4B8',
+    dimensions: 'Aprox. 40 cm de altura',
+    care: 'Limpeza com pano levemente umedecido e sabão neutro. Não lavar na máquina; secar à sombra.',
+    image: 'https://img.usecurling.com/p/800/800?q=rag+doll+handmade&color=pink',
+    accentColor: '#D97A8D',
   },
   {
-    id: 'menina-clara',
-    name: 'Menina Clara',
-    subtitle: 'Vestido verde-sálvia e tiara bordada',
-    shortDescription:
-      'Camadas de gaze de algodão verde-sálvia, mangas bufantes e sapatilhas de feltro.',
+    id: 'princesa-lilas',
+    name: 'Princesa Lilás',
+    subtitle: 'Vestido lilás com coroa de tecido',
+    shortDescription: 'Delicada princesa de pano com vestido lilás, babados e coroa bordada.',
     fullDescription:
-      'Clara traz a serenidade da natureza. Seu vestidinho em gaze de algodão cor verde-sálvia tem movimento fluido e leveza. Nos cabelos dourados de lã natural repousa uma tiara delicada com mini florezinhas bordadas à mão por nossa artesã.',
+      'A Princesa Lilás veste um vestido em tom lilás suave com camadas de babados e uma pequena coroa de tecido costurada na cabeça. Ideal para quem busca um presente sofisticado e cheio de charme.',
     materials: [
-      'Algodão tricoline premium e gaze pura de algodão',
-      'Detalhes em renda de bilro tradicional',
-      'Sapatilhas costuradas em feltro de lã pura',
-      'Bordados exclusivos de flores do campo',
+      'Vestido em tricoline lilás com babados',
+      'Coroa em tecido dourado suave',
+      'Corpo em algodão cru natural',
+      'Enchimento em fibra siliconada',
+      'Bordado manual no rosto e nos pés',
     ],
-    dimensions: 'Aproximadamente 44 cm de altura • 295g',
-    care: 'Limpeza pontual com pano macio e sabão líquido neutro. Deixar secar em local arejado à sombra.',
-    image: 'https://img.usecurling.com/p/800/800?q=cloth+doll+dress&color=green',
-    badge: 'Edição limitada',
-    accentColor: '#A8C3A0',
+    dimensions: 'Aprox. 42 cm de altura',
+    care: 'Limpeza localizada com pano úmido. Evitar imersão em água para preservar a coroa e os bordados.',
+    image: 'https://img.usecurling.com/p/800/800?q=lilac+doll+dress&color=purple',
+    accentColor: '#B58BB6',
   },
   {
-    id: 'pequeno-theo',
-    name: 'Pequeno Theo',
-    subtitle: 'Jardineira mostarda e cachecol de tricô',
-    shortDescription:
-      'Estilo acolhedor de outono com jardineira mostarda e cachecol feito em tricô manual.',
+    id: 'boneca-pernuda',
+    name: 'Boneca Pernuda',
+    subtitle: 'Pernas compridas para abraçar',
+    shortDescription: 'De pernas compridas e corpo macio, perfeita para decorar e abraçar.',
     fullDescription:
-      'Theo nasceu para viver grandes aventuras e contar historinhas antes de dormir. Acompanha um pequeno cachecol de tricô feito em duas agulhas com lã hipoalergênica e botões decorativos costurados com reforço duplo.',
+      'A Boneca Pernuda tem o corpo alongado e as pernas compridas que dão o nome ao modelo. Ótima para decorar prateleiras, berços (sempre fora do alcance dos menores) e para aqueles abraços que só uma boneca de pano sabe dar.',
     materials: [
-      'Corpo em algodão sarjado suave',
-      'Cachecol artesanal em tricô manual com fio antialérgico',
-      'Roupa em tricoline mostarda terrosa',
-      'Enchimento macio de fibra de alta memória',
+      'Corpo alongado em algodão cru',
+      'Calcinha e sapatinhos costurados à mão',
+      'Cabelos em lã ou laço de tecido',
+      'Enchimento firme em fibra siliconada',
+      'Costura dupla reforçada',
     ],
-    dimensions: 'Aproximadamente 41 cm de altura • 275g',
-    care: 'Lavar à mão sem torcer. Retire o cachecol antes de limpar a boneca para preservar a trama do tricô.',
-    image: 'https://img.usecurling.com/p/800/800?q=knitted+toy+doll&color=yellow',
-    badge: 'Aventuras',
-    accentColor: '#D97B61',
+    dimensions: 'Aprox. 50 cm de altura (com pernas alongadas)',
+    care: 'Limpeza com pano úmido e sabão neutro. Não torcer as pernas ao secar; secar na horizontal.',
+    image: 'https://img.usecurling.com/p/800/800?q=long+legged+cloth+doll&color=orange',
+    accentColor: '#C98D74',
   },
   {
-    id: 'aninha-estrelada',
-    name: 'Aninha Estrelada',
-    subtitle: 'Vestido azul crepúsculo e bordado de constelações',
-    shortDescription:
-      'Vestido em tom azul noite suave com pequenas estrelas e lua bordadas em ponto cheio.',
+    id: 'princesa-vermelha',
+    name: 'Princesa Vermelha',
+    subtitle: 'Vestido vermelho de festa',
+    shortDescription: 'Elegante princesa com vestido vermelho, renda e detalhes em dourado.',
     fullDescription:
-      'Aninha foi criada para ser a guardiã dos bons sonhos. No barrado de seu vestido azul-petróleo, constelações e luas são pacientemente bordadas à mão com fio dourado mate. Uma peça de presença poética para decorar o quarto e abraçar a imaginação.',
+      'A Princesa Vermelha é feita para ocasiões especiais: vestido em tom vermelho profundo com barra de renda e cintinho dourado. Uma peça de destaque para colecionadores e para quem quer presentear com sofisticação.',
     materials: [
-      'Tricoline acetinada de toque sedoso e algodão cru',
-      'Fios especiais de bordado em tonalidades terrosas e douradas',
-      'Cabelos em tranças duplas com laçarote de veludo',
-      'Estrutura segura, macia e totalmente flexível',
+      'Vestido em tricoline vermelho com renda',
+      'Cinto em fita de gorgurão dourada',
+      'Corpo em algodão cru natural',
+      'Enchimento em fibra siliconada',
+      'Rosto bordado à mão',
     ],
-    dimensions: 'Aproximadamente 43 cm de altura • 300g',
-    care: 'Limpeza a seco ou pano levemente umedecido. Guardar em local seco protegida de luz solar direta contínua.',
-    image: 'https://img.usecurling.com/p/800/800?q=vintage+doll&color=blue',
-    badge: 'Peça especial',
-    accentColor: '#6B4F43',
+    dimensions: 'Aprox. 42 cm de altura',
+    care: 'Limpeza a seco ou com pano levemente umedecido. Guardar protegida da luz solar direta.',
+    image: 'https://img.usecurling.com/p/800/800?q=red+dress+doll&color=red',
+    accentColor: '#C05F73',
+  },
+  {
+    id: 'bailarina',
+    name: 'Bailarina',
+    subtitle: 'Tutu de tule e sapatilha de ponta',
+    shortDescription: 'Graciosa bailarina com tutu de tule, sapatilhas e cabelo no coque.',
+    fullDescription:
+      'A Bailarina usa um tutu de tule em tons neutros, sapatilhas de ponta costuradas à mão e o cabelo preso em um coque com laço. Delicada e graciosa, encanta crianças e adultos que amam a dança.',
+    materials: [
+      'Tutu em tule de camadas suaves',
+      'Sapatilhas de feltro com fitas',
+      'Corpo em algodão cru macio',
+      'Enchimento em fibra siliconada',
+      'Coque de lã fixado à mão',
+    ],
+    dimensions: 'Aprox. 38 cm de altura',
+    care: 'Limpeza com pano úmido, sem esfregar o tule. Secar à sombra, deitado, para manter o formato do tutu.',
+    image: 'https://img.usecurling.com/p/800/800?q=ballet+doll+tutu&color=pink',
+    accentColor: '#E8A9B8',
+  },
+  {
+    id: 'boneca-puxa-saco',
+    name: 'Boneca Puxa-Saco',
+    subtitle: 'Saque com corpo de boneca',
+    shortDescription: 'Boneca com saia em formato de saque — guarda e decora ao mesmo tempo.',
+    fullDescription:
+      'A Boneca Puxa-Saco une o charme da boneca artesanal à utilidade de um saque: a saia volumosa abre e guarda pequenos objetos, mantendo o quarto organizado com muito estilo. Uma peça única do ateliê.',
+    materials: [
+      'Saia-saque em algodão encorpado',
+      'Corpo e cabeça em algodão cru',
+      'Cordão interno para fechar o saque',
+      'Enchimento na cabeça e braços',
+      'Detalhes bordados à mão',
+    ],
+    dimensions: 'Aprox. 45 cm de altura • saia com boa capacidade interna',
+    care: 'Esvaziar antes da limpeza. Passar o pano úmido apenas no corpo e na cabeça; não lavar o saque na máquina.',
+    image: 'https://img.usecurling.com/p/800/800?q=fabric+storage+doll&color=orange',
+    accentColor: '#5B4036',
   },
 ]
 
@@ -156,20 +168,20 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'mariana-costa',
     name: 'Mariana Costa',
-    relation: 'Mãe do Theo (2 anos)',
-    location: 'Belo Horizonte, MG',
+    relation: 'Mãe da Alice',
+    location: 'Jataí, GO',
     quote:
-      'A Dona Rosa chegou embrulhada como um presente de afeto puro, com cheirinho suave de alfazema e um bilhete escrito à mão. O Theo não larga mais a bonequinha nem para dormir. Dá para sentir cada pontinho de carinho colocado nela.',
+      'A boneca chegou embrulhada com tanto cuidado que parecia um presente de afeto puro. A Alice não larga mais a bonequinha nem para dormir. Dá para sentir em cada ponto o carinho que foi posto ali.',
     avatar: 'https://img.usecurling.com/ppl/medium?gender=female&seed=14',
     initials: 'MC',
   },
   {
     id: 'claudia-mendes',
     name: 'Cláudia Mendes',
-    relation: 'Avó da pequena Cecília',
-    location: 'Curitiba, PR',
+    relation: 'Avó da Cecília',
+    location: 'Rio Verde, GO',
     quote:
-      'Eu estava cansada de brinquedos de plástico descartáveis que não despertam sentimentos. Encomendei a Bebê Flor para o nascimento da minha neta e chorei ao abrir a caixa. É um resgate da nossa infância, feito com materiais naturais e respeito ao tempo.',
+      'Eu estava cansada de brinquedos de plástico que não despertam sentimento nenhum. Encomendei uma Zanjinha para o nascimento da minha neta e me emocionei ao abrir a caixa. É um resgate da nossa infância.',
     avatar: 'https://img.usecurling.com/ppl/medium?gender=female&seed=27',
     initials: 'CM',
   },
@@ -177,29 +189,29 @@ export const TESTIMONIALS: Testimonial[] = [
     id: 'beatriz-leal',
     name: 'Beatriz Leal',
     relation: 'Mãe da Laura e do Bento',
-    location: 'São Paulo, SP',
+    location: 'Goiânia, GO',
     quote:
-      'O acabamento da Zanjinha é simplesmente impecável. As costuras são firmes, o algodão é delicioso de tocar e o rostinho bordado transmite uma paz linda. Já virou tradição dar de presente nas datas mais especiais da família.',
+      'O acabamento é impecável: costuras firmes, tecido delicioso de tocar e um rostinho bordado que transmite uma paz só. Já virou tradição presentear a família com uma boneca a cada data especial.',
     avatar: 'https://img.usecurling.com/ppl/medium?gender=female&seed=42',
     initials: 'BL',
   },
   {
     id: 'rodrigo-albuquerque',
     name: 'Rodrigo Albuquerque',
-    relation: 'Pai da Sofia (4 anos)',
-    location: 'Rio de Janeiro, RJ',
+    relation: 'Pai da Sofia',
+    location: 'Cuiabá, MT',
     quote:
-      'A encomenda pelo WhatsApp foi uma experiência humana e atenciosa. Personalizamos as cores da roupinha para combinar com as cores preferidas da Sofia. Quando o pacote chegou, parecia que tínhamos recebido uma amiga nova em casa.',
+      'A encomenda pelo WhatsApp foi humanizada e atenciosa do início ao fim. Personalizamos as cores do vestido e quando o pacote chegou parecia que tínhamos recebido uma amiga nova em casa.',
     avatar: 'https://img.usecurling.com/ppl/medium?gender=male&seed=58',
     initials: 'RA',
   },
   {
     id: 'luciana-freitas',
     name: 'Luciana Freitas',
-    relation: 'Educadora e tia da Nina',
-    location: 'Florianópolis, SC',
+    relation: 'Educadora infantil',
+    location: 'Caldas Novas, GO',
     quote:
-      'Como educadora infantil, valorizo profundamente brinquedos abertos que estimulam a imaginação afetiva. As Zanjinhas não têm expressões forçadas; elas acolhem qualquer sentimento que a criança queira projetar. Um trabalho de alma.',
+      'Como educadora, valorizo brinquedos que acolhem a imaginação. As bonecas da Zanjinha não têm expressões prontas: elas recebem qualquer sentimento que a criança queira projetar. Um trabalho de alma.',
     avatar: 'https://img.usecurling.com/ppl/medium?gender=female&seed=73',
     initials: 'LF',
   },
@@ -208,26 +220,28 @@ export const TESTIMONIALS: Testimonial[] = [
 export const ATELIER_STEPS: AtelierStep[] = [
   {
     number: '01',
-    title: 'Seleção do tecido',
-    description: 'Algodão natural escolhido pelo tato e pela cor.',
-    detail:
-      'Priorizamos tecidos 100% naturais como tricoline, linho puro e gaze de algodão. Cada metro é inspecionado, pré-lavado e higienizado para garantir toque macio e segurança total para as crianças.',
+    title: 'Escolha dos tecidos',
+    description: 'Algodões e linhos selecionados pelo tato e pela cor.',
     icon: 'scissors',
   },
   {
     number: '02',
     title: 'Corte e costura à mão',
-    description: 'Cada ponto feito devagar, um a um com carinho.',
-    detail:
-      'Molde por molde cortado na tesoura artesanal e costurado no ritmo do afeto. As costuras internas são duplas e reforçadas para que a boneca resista a anos de abraços e brincadeiras.',
+    description: 'Cada ponto feito devagar, um a um, com carinho.',
     icon: 'needle',
   },
   {
     number: '03',
-    title: 'Recheio e finalização',
-    description: 'Enchimento macio, bordado do rosto e etiqueta com nome.',
-    detail:
-      'O enchimento é dosado manualmente para manter o equilíbrio exato entre sustentação e maciez. Por fim, bordamos à mão livre os olhinhos, o sorriso sereno e costuramos a etiqueta numerada.',
+    title: 'Recheio e bordado do rosto',
+    description: 'Enchimento macio, olhinhos bordados e toque final.',
     icon: 'heart',
   },
+]
+
+export const FIRST_DOLL_HIGHLIGHTS = [
+  'Molde em tamanho real',
+  'Passo a passo ilustrado',
+  'Costura reta',
+  'Ideal para iniciantes',
+  'Projeto simples e acessível',
 ]

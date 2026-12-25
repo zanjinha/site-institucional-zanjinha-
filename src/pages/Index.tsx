@@ -1,37 +1,27 @@
-import React, { useEffect } from 'react'
+import { Header } from '@/components/Header'
+import { Footer } from '@/components/Footer'
 import { HeroSection } from '@/components/HeroSection'
 import { AboutSection } from '@/components/AboutSection'
 import { CollectionSection } from '@/components/CollectionSection'
-import { AtelierSection } from '@/components/AtelierSection'
+import { FirstDollSection } from '@/components/FirstDollSection'
 import { TestimonialsSection } from '@/components/TestimonialsSection'
 import { ContactSection } from '@/components/ContactSection'
+import { SocialMediaSection } from '@/components/SocialMediaSection'
 
-const Index: React.FC = () => {
-  useEffect(() => {
-    document.title = 'Zanjinha | Bonecas de Pano Artesanais e Afeto Feito à Mão'
-  }, [])
-
+export default function Index() {
   return (
-    <div className="w-full">
-      {/* Section A: Hero */}
-      <HeroSection />
-
-      {/* Section B: Sobre (Nossa história) */}
-      <AboutSection />
-
-      {/* Section C: Coleção (6 produtos com modal WhatsApp) */}
-      <CollectionSection />
-
-      {/* Section D: Ateliê (Processo em 3 passos com selo 100% feito à mão) */}
-      <AtelierSection />
-
-      {/* Section E: Depoimentos (Carrossel com autoplay, touch swipe, setas e dots) */}
-      <TestimonialsSection />
-
-      {/* Section F: Contato (Formulário com validação, toast 4s e botões sociais) */}
-      <ContactSection />
-    </div>
+    <>
+      <Header />
+      <main>
+        <HeroSection />
+        <AboutSection />
+        <CollectionSection />
+        <FirstDollSection />
+        <TestimonialsSection />
+        <ContactSection />
+        <SocialMediaSection />
+      </main>
+      <Footer />
+    </>
   )
 }
-
-export default Index

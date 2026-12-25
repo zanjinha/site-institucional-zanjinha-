@@ -26,40 +26,37 @@
     --popover: 38 50% 98%;
     --popover-foreground: 24 20% 25%;
 
-    /* Terracota #D97B61 -> 13 62% 61% */
-    --primary: 13 62% 61%;
+    /* Rosa antigo #D97A8D -> 3 56% 66% */
+    --primary: 3 56% 66%;
     --primary-foreground: 38 43% 96%;
 
-    /* Blush suave #F2C4B8 -> 12 69% 83% */
-    --secondary: 12 69% 83%;
-    --secondary-foreground: 24 20% 25%;
+    /* Rosa antigo suave #D97A8D (seções alternadas) */
+    --secondary: 3 56% 66%;
+    --secondary-foreground: 38 43% 96%;
 
     /* Muted terroso */
     --muted: 33 24% 91%;
     /* Texto secundário #8A7368 -> 20 14% 47% */
     --muted-foreground: 20 14% 47%;
 
-    /* Verde sálvia #A8C3A0 -> 106 24% 70% */
-    --accent: 106 24% 70%;
-    --accent-foreground: 24 20% 25%;
+    /* Rosa antigo escuro para destaque textual #C05F73 -> 344 43% 56% */
+    --accent: 344 43% 56%;
+    --accent-foreground: 38 43% 96%;
 
     /* Erro #C05656 -> 0 45% 55% */
     --destructive: 0 45% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Borda suave #E5D6CD -> 23 29% 85% */
-    --border: 23 29% 85%;
-    --input: 23 29% 85%;
-    --ring: 13 62% 61%;
+    /* Borda suave bege #EBDFD2 -> 27 34% 87% */
+    --border: 27 34% 87%;
+    --input: 27 34% 87%;
+    --ring: 3 56% 66%;
 
     --radius: 1rem;
 
-    /* Terracota escuro / footer #6B4F43 */
-    --dark-warm: 19 23% 34%;
+    /* Marrom chocolate #5B4036 -> 19 26% 28% */
+    --dark-warm: 19 26% 28%;
     --dark-warm-foreground: 38 43% 96%;
-
-    /* Sucesso #6FA08C -> 155 21% 53% */
-    --success: 155 21% 53%;
 
     --sidebar-background: 38 43% 96%;
     --sidebar-foreground: 24 20% 25%;
@@ -336,9 +333,52 @@
     animation: spin-slow 10s ease-in-out infinite;
   }
 
+  .animate-girar-lento {
+    animation: girar-lento 18s linear infinite;
+  }
+
+  @keyframes girar-lento {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   .animate-bounce-gentle {
     animation: bounce-gentle 2s ease-in-out infinite;
   }
+}
+
+/* Papel artesanal: pontinhos sutis lembrando trama de tecido */
+.bg-trama {
+  background-image: radial-gradient(rgba(91, 64, 54, 0.055) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Linha de costura decorativa (tracejada) */
+.costura {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(217, 122, 141, 0.55) 0 10px,
+    transparent 10px 20px
+  );
+}
+
+/* Animação de revelação por scroll (via IntersectionObserver) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Reduced motion backstop */
@@ -352,6 +392,11 @@
     transition-duration: 1ms !important;
     transition-delay: 0s !important;
     scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
   .animate-spin {
     animation-duration: 1.5s !important;

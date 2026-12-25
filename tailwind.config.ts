@@ -41,22 +41,28 @@ export default {
         'dark-warm': 'hsl(var(--dark-warm))',
         'dark-warm-foreground': 'hsl(var(--dark-warm-foreground))',
         terracotta: {
-          DEFAULT: '#D97B61',
-          hover: '#C96A52',
-          dark: '#6B4F43',
+          DEFAULT: '#C98D74',
+          hover: '#B87A62',
+          dark: '#A56A52',
         },
-        blush: {
-          DEFAULT: '#F2C4B8',
-          light: '#FDF4F2',
+        rosa: {
+          DEFAULT: '#D97A8D',
+          dark: '#C05F73',
+          soft: '#F6DEE3',
         },
-        sage: {
-          DEFAULT: '#A8C3A0',
-          light: '#EDF4EB',
+        linho: {
+          DEFAULT: '#F6EFE7',
+          dark: '#EBDFD2',
+          deep: '#E3D4C4',
+        },
+        chocolate: {
+          DEFAULT: '#5B4036',
+          light: '#6E5245',
         },
         cream: {
-          DEFAULT: '#FAF6F0',
+          DEFAULT: '#F6EFE7',
           light: '#FFFCF7',
-          dark: '#F0E8DD',
+          dark: '#EBDFD2',
         },
         primary: {
           DEFAULT: 'hsl(var(--primary))',

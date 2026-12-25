@@ -1,158 +1,124 @@
-import React from 'react'
-import { Heart, HandMetal, Sparkles, Feather } from 'lucide-react'
+import { Hand, Sparkles, Heart, Flower2 } from 'lucide-react'
 import { StitchedHeart } from './StitchedHeart'
 
-export const AboutSection: React.FC = () => {
-  const values = [
-    {
-      title: 'Feito à mão',
-      description: 'Cada ponto e corte guiados pelo compasso humano.',
-      icon: HandMetal,
-    },
-    {
-      title: 'Algodão natural',
-      description: 'Tecidos 100% puros, seguros para abraçar e ninar.',
-      icon: Feather,
-    },
-    {
-      title: 'Lote único',
-      description: 'Tiragens reduzidas onde nenhuma boneca é idêntica.',
-      icon: Sparkles,
-    },
-    {
-      title: 'Com amor',
-      description: 'O afeto artesanal impresso em cada detalhe.',
-      icon: Heart,
-    },
-  ]
+const VALUES = [
+  {
+    title: 'Feito à mão',
+    description: 'Cada ponto e cada corte guiados pelas mãos, no tempo do afeto.',
+    icon: Hand,
+  },
+  {
+    title: 'Lote único',
+    description: 'Peças únicas: nenhuma boneca é igual à outra.',
+    icon: Sparkles,
+  },
+  {
+    title: 'Com amor',
+    description: 'Carinho em cada detalhe, do tecido à embalagem.',
+    icon: Heart,
+  },
+  {
+    title: 'Atenção em cada detalhe',
+    description: 'Acabamento cuidadoso, bordado a bordado.',
+    icon: Flower2,
+  },
+]
 
+export const AboutSection: React.FC = () => {
   return (
     <section
       id="sobre"
-      className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-[#FAF6F0] relative overflow-hidden"
+      className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-linho relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Polaroid Collage with rotated cards */}
-          <div className="lg:col-span-6 relative flex justify-center items-center py-6">
-            <div className="relative w-full max-w-md sm:max-w-lg h-[460px] sm:h-[520px]">
-              {/* Decorative background shape */}
+          {/* Foto principal */}
+          <div className="lg:col-span-6 flex justify-center items-center reveal">
+            <div className="relative w-full max-w-md sm:max-w-lg">
               <div
                 aria-hidden="true"
-                className="absolute inset-4 rounded-[40px] bg-blush/40 transform -rotate-6 scale-95"
+                className="absolute inset-0 rounded-[40px] bg-rosa-soft -rotate-3 scale-95"
               />
-
-              {/* Photo 1 (Back left - Fabrics / Studio): slight tilt -8deg */}
-              <div className="absolute top-4 left-2 sm:left-4 w-48 sm:w-56 bg-white p-3 pb-5 rounded-2xl shadow-lg border border-[#E5D6CD] transform -rotate-6 hover:rotate-0 transition-transform duration-300 z-10">
-                <div className="aspect-square overflow-hidden rounded-xl bg-cream-dark">
+              <div className="relative rounded-[32px] overflow-hidden p-3 bg-white border-2 border-linho-dark shadow-xl">
+                <div className="aspect-4/5 w-full overflow-hidden rounded-[26px] bg-linho-dark">
                   <img
-                    src="https://img.usecurling.com/p/600/600?q=sewing+fabric+cotton&color=orange"
-                    alt="Rolos de tecido de algodão e linho no ateliê Zanjinha"
-                    width={600}
-                    height={600}
+                    src="https://img.usecurling.com/p/800/1000?q=sewing+hands+craft&color=pink"
+                    alt="Mãos da artesã da Zanjinha costurando uma boneca de pano"
+                    width={800}
+                    height={1000}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <p className="font-script text-center text-terracotta text-sm mt-2.5">
-                  tecidos naturais selecionados
-                </p>
               </div>
 
-              {/* Photo 2 (Center right - Hands sewing): tilt +5deg */}
-              <div className="absolute top-16 right-2 sm:right-4 w-52 sm:w-60 bg-white p-3 pb-5 rounded-2xl shadow-xl border border-[#E5D6CD] transform rotate-6 hover:rotate-0 transition-transform duration-300 z-20">
-                <div className="aspect-square overflow-hidden rounded-xl bg-cream-dark">
+              {/* Polaroid pequena sobreposta */}
+              <div className="absolute -bottom-6 -left-2 sm:-left-6 w-36 sm:w-44 bg-white p-2.5 pb-4 rounded-xl shadow-xl border border-linho-dark -rotate-6">
+                <div className="aspect-square overflow-hidden rounded-lg bg-linho-dark">
                   <img
-                    src="https://img.usecurling.com/p/600/600?q=hands+sewing+needle&color=green"
-                    alt="Mãos da artesã costurando ponto a ponto com linha e agulha"
-                    width={600}
-                    height={600}
+                    src="https://img.usecurling.com/p/500/500?q=cotton+fabric+rolls&color=pink"
+                    alt="Tecidos de algodão e linho selecionados no ateliê"
+                    width={500}
+                    height={500}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <p className="font-script text-center text-terracotta text-sm mt-2.5">
-                  cada ponto no seu tempo
+                <p className="font-script text-center text-rosa-dark text-sm mt-1.5">
+                  tecidos escolhidos a dedo
                 </p>
-              </div>
-
-              {/* Photo 3 (Bottom center - Doll in progress): tilt -2deg */}
-              <div className="absolute bottom-4 left-10 sm:left-16 w-56 sm:w-64 bg-white p-3.5 pb-6 rounded-2xl shadow-2xl border border-[#E5D6CD] transform -rotate-2 hover:rotate-0 transition-transform duration-300 z-30">
-                <div className="aspect-4/3 overflow-hidden rounded-xl bg-cream-dark">
-                  <img
-                    src="https://img.usecurling.com/p/600/450?q=cloth+doll+craft&color=pink"
-                    alt="Boneca de pano em construção na mesa de trabalho"
-                    width={600}
-                    height={450}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="flex items-center justify-center gap-1.5 mt-2.5">
-                  <StitchedHeart className="w-3.5 h-3.5 text-terracotta" />
-                  <p className="font-script text-center text-terracotta text-sm font-semibold">
-                    nascendo um novo abraço
-                  </p>
-                </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Story & Values block */}
+          {/* História e valores */}
           <div className="lg:col-span-6 space-y-6">
-            {/* Label in script */}
-            <div className="inline-flex items-center gap-2">
-              <span className="font-script text-2xl sm:text-3xl text-terracotta font-medium">
-                Nossa história
+            <div className="inline-flex items-center gap-2 reveal">
+              <span className="font-script text-2xl sm:text-3xl text-rosa-dark font-medium">
+                Sobre a Zanjinha
               </span>
-              <div className="h-0.5 w-12 bg-blush" />
+              <div className="h-0.5 w-12 bg-rosa" />
             </div>
 
-            {/* Heading in serif */}
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#4A3B32] font-semibold tracking-tight leading-[1.18]">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-chocolate font-semibold tracking-tight leading-[1.18] reveal">
               Onde cada ponto conta uma história.
             </h2>
 
-            {/* Paragraphs */}
-            <div className="space-y-4 text-base sm:text-lg text-[#8A7368] leading-relaxed font-sans">
+            <div className="space-y-4 text-base sm:text-lg text-chocolate/75 leading-relaxed font-sans reveal">
               <p>
-                A <strong className="text-[#4A3B32] font-semibold">Zanjinha</strong> nasceu de uma
-                antiga caixinha de costura de madeira, repleta de carretéis de linha colorida,
-                retalhos florais e as memórias ternas de uma avó que transformava sobras de tecido
-                nas companheiras mais fiéis da infância.
+                A <strong className="text-chocolate font-semibold">Zanjinha</strong> nasceu do amor
+                pelo artesanato e pela vontade de transformar criatividade e carinho em produtos
+                especiais. O que começou como passatempo virou um ateliê de bonecas de pano feitas
+                uma a uma, com dedicação de quem ama o que faz.
               </p>
               <p>
-                Em um mundo cada vez mais acelerado e dominado pelo plástico e telas frias,
-                escolhemos ir no sentido oposto: desacelerar o ritmo, respeitar o tempo das mãos e
-                devolver o calor humano, a maciez e a doçura aos brinquedos de pano.
-              </p>
-              <p>
-                Acreditamos que brinquedos artesanais têm alma. Eles não quebram ao cair, não
-                precisam de pilhas e acolhem sem pressa os segredos, o choro manso e os sorrisos das
-                crianças — criando elos que atravessam gerações.
+                Cada peça é confeccionada à mão, do corte do tecido ao último ponto do bordado.
+                Trabalhamos em pequenos lotes, respeitando o tempo das mãos e caprichando em cada
+                detalhe — porque acreditamos que um brinquedo de pano carrega histórias, memórias e
+                afeto.
               </p>
             </div>
 
-            {/* Values Grid */}
-            <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {values.map((v) => {
+            {/* Valores */}
+            <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {VALUES.map((v) => {
                 const IconComponent = v.icon
                 return (
                   <div
                     key={v.title}
-                    className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/70 border border-[#E5D6CD] shadow-xs"
+                    className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/80 border border-linho-dark shadow-xs reveal"
+                    style={{ ['--reveal-delay' as string]: '80ms' }}
                   >
-                    <div className="w-10 h-10 rounded-xl bg-blush/40 flex items-center justify-center shrink-0 text-terracotta">
+                    <div className="w-10 h-10 rounded-xl bg-rosa-soft flex items-center justify-center shrink-0 text-rosa-dark">
                       <IconComponent className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="font-serif text-base font-semibold text-[#4A3B32]">
+                      <h4 className="font-serif text-base font-semibold text-chocolate">
                         {v.title}
                       </h4>
-                      <p className="text-xs sm:text-sm text-[#8A7368] leading-snug">
+                      <p className="text-xs sm:text-sm text-chocolate/70 leading-snug">
                         {v.description}
                       </p>
                     </div>
@@ -161,13 +127,13 @@ export const AboutSection: React.FC = () => {
               })}
             </div>
 
-            {/* Decorative Quote */}
-            <div className="pt-4 border-l-4 border-terracotta pl-4 sm:pl-6 my-4 bg-blush/15 py-3 rounded-r-2xl">
-              <p className="font-script text-2xl sm:text-3xl text-terracotta leading-snug">
-                “Cada boneca leva um pedacinho do nosso cuidado e a promessa de um abraço sincero.”
+            {/* Citação */}
+            <div className="pt-4 border-l-4 border-rosa pl-4 sm:pl-6 py-3 rounded-r-2xl bg-rosa-soft/60 reveal">
+              <p className="font-script text-2xl sm:text-3xl text-rosa-dark leading-snug">
+                “Cada boneca leva um pedacinho do nosso cuidado.”
               </p>
-              <span className="font-sans text-xs text-[#8A7368] font-medium mt-1 block">
-                — Do caderno de anotações do Ateliê Zanjinha
+              <span className="font-sans text-xs text-chocolate/60 font-medium mt-1 block">
+                — Ateliê Zanjinha
               </span>
             </div>
           </div>

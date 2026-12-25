@@ -1,270 +1,259 @@
 import React, { useState } from 'react'
-import { MessageCircle, Instagram, Send, CheckCircle2, Heart } from 'lucide-react'
+import { MessageCircle, Instagram, Send, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-
-interface FormState {
-  nome: string
-  email: string
-  mensagem: string
-}
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { Label } from '@/components/ui/label'
+import { useToast } from '@/hooks/use-toast'
+import {
+  buildWhatsappLink,
+  WHATSAPP_DEFAULT_MESSAGE,
+  WHATSAPP_DISPLAY,
+  EMAIL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+} from '@/data/content'
 
 interface FormErrors {
-  nome?: string
+  name?: string
   email?: string
-  mensagem?: string
+  message?: string
 }
 
 export const ContactSection: React.FC = () => {
-  const [formData, setFormData] = useState<FormState>({
-    nome: '',
-    email: '',
-    mensagem: '',
-  })
+  const { toast } = useToast()
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [message, setMessage] = useState('')
   const [errors, setErrors] = useState<FormErrors>({})
-  const [showToast, setShowToast] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-  const validate = (): boolean => {
-    const newErrors: FormErrors = {}
-    if (!formData.nome.trim()) {
-      newErrors.nome = 'Por favor, informe o seu nome completo.'
-    } else if (formData.nome.trim().length < 3) {
-      newErrors.nome = 'O nome deve ter no mínimo 3 caracteres.'
-    }
-
-    if (!formData.email.trim()) {
-      newErrors.email = 'Por favor, informe o seu e-mail.'
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-      newErrors.email = 'Informe um endereço de e-mail válido (ex: nome@dominio.com).'
-    }
-
-    if (!formData.mensagem.trim()) {
-      newErrors.mensagem = 'Por favor, escreva a sua mensagem ou pedido.'
-    } else if (formData.mensagem.trim().length < 10) {
-      newErrors.mensagem = 'Sua mensagem deve conter pelo menos 10 caracteres.'
-    }
-
-    setErrors(newErrors)
-    return Object.keys(newErrors).length === 0
+  const validate = (): FormErrors => {
+    const next: FormErrors = {}
+    if (!name.trim()) next.name = 'Informe seu nome.'
+    if (!email.trim()) next.email = 'Informe seu e-mail.'
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+      next.email = 'Informe um e-mail válido.'
+    if (!message.trim()) next.message = 'Escreva sua mensagem.'
+    return next
   }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!validate()) return
+    const nextErrors = validate()
+    setErrors(nextErrors)
 
+    if (Object.keys(nextErrors).length > 0) return
+
+    // Site 100% estático: o envio é simulado localmente (sem backend)
     setIsSubmitting(true)
-
-    // Simulate fast client-side submission with feedback
-    setTimeout(() => {
+    window.setTimeout(() => {
       setIsSubmitting(false)
-      setShowToast(true)
-      setFormData({ nome: '', email: '', mensagem: '' })
+      setName('')
+      setEmail('')
+      setMessage('')
       setErrors({})
-
-      // Auto dismiss after 4s as requested in PRD
-      setTimeout(() => {
-        setShowToast(false)
-      }, 4000)
-    }, 400)
+      toast({
+        title: 'Mensagem enviada!',
+        description: 'Em breve retornaremos com carinho.',
+      })
+    }, 700)
   }
 
   return (
     <section
       id="contato"
-      className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-[#FAF6F0] relative overflow-hidden"
+      className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-linho bg-trama relative overflow-hidden"
     >
-      {/* Central Pastel Gradient Blob */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[700px] h-[550px] sm:h-[700px] rounded-full bg-gradient-to-tr from-blush/40 via-sage/25 to-terracotta/20 blur-3xl opacity-80"
+        className="pointer-events-none absolute top-1/3 -left-24 w-80 h-80 rounded-full bg-rosa/20 blur-3xl"
       />
 
-      <div className="max-w-3xl mx-auto relative z-10">
-        {/* Header */}
-        <div className="text-center space-y-3 mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2">
-            <Heart className="w-4 h-4 text-terracotta fill-terracotta/30" />
-            <span className="font-script text-2xl sm:text-3xl text-terracotta font-medium">
-              Fale conosco
-            </span>
-          </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#4A3B32] font-semibold tracking-tight">
-            Vamos criar algo com carinho?
+      <div className="max-w-6xl mx-auto relative">
+        <div className="text-center space-y-3 mb-12 sm:mb-16">
+          <span className="font-script text-2xl sm:text-3xl text-rosa-dark font-medium reveal inline-block">
+            vamos conversar
+          </span>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-chocolate font-semibold tracking-tight reveal">
+            Contato
           </h2>
-          <p className="text-base sm:text-lg text-[#8A7368] font-sans max-w-xl mx-auto">
-            Fale conosco para encomendar uma boneca personalizada ou saber mais sobre o ateliê. Cada
-            pedido é confeccionado sob encomenda com todo amor.
+          <p className="text-base sm:text-lg text-chocolate/75 max-w-2xl mx-auto leading-relaxed reveal">
+            Ficou com vontade de encomendar uma boneca ou tem alguma dúvida? Fale com a gente —
+            responderemos com o mesmo carinho com que costuramos.
           </p>
         </div>
 
-        {/* Contact Form Card */}
-        <div className="bg-white/90 backdrop-blur-md rounded-[32px] p-6 sm:p-10 border-2 border-[#E5D6CD] shadow-xl">
-          <form noValidate onSubmit={handleSubmit} className="space-y-5">
-            {/* Field: Nome */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Formulário */}
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-linho-dark space-y-5 reveal"
+          >
             <div className="space-y-1.5">
-              <label htmlFor="contato-nome" className="block text-sm font-semibold text-[#4A3B32]">
-                Seu nome completo <span className="text-terracotta">*</span>
-              </label>
-              <input
-                id="contato-nome"
-                name="name"
+              <Label htmlFor="contact-name" className="text-sm font-semibold text-chocolate">
+                Nome
+              </Label>
+              <Input
+                id="contact-name"
                 type="text"
-                autoComplete="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
                 placeholder="Como podemos te chamar?"
-                value={formData.nome}
-                onChange={(e) => {
-                  setFormData({ ...formData, nome: e.target.value })
-                  if (errors.nome) setErrors({ ...errors, nome: undefined })
-                }}
-                className={`w-full px-4 py-3 rounded-2xl bg-[#FAF6F0]/60 border text-[#4A3B32] placeholder:text-[#8A7368]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-colors text-base ${
-                  errors.nome ? 'border-[#C05656] bg-red-50/40' : 'border-[#E5D6CD]'
-                }`}
-                aria-invalid={Boolean(errors.nome)}
-                aria-describedby={errors.nome ? 'erro-nome' : undefined}
-                required
+                autoComplete="name"
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                className="rounded-xl border-linho-dark focus-visible:ring-rosa"
               />
-              {errors.nome && (
-                <p id="erro-nome" className="text-xs text-[#C05656] font-medium pt-0.5">
-                  {errors.nome}
+              {errors.name && (
+                <p
+                  id="contact-name-error"
+                  role="alert"
+                  className="text-xs text-destructive font-medium"
+                >
+                  {errors.name}
                 </p>
               )}
             </div>
 
-            {/* Field: E-mail */}
             <div className="space-y-1.5">
-              <label htmlFor="contato-email" className="block text-sm font-semibold text-[#4A3B32]">
-                E-mail para resposta <span className="text-terracotta">*</span>
-              </label>
-              <input
-                id="contato-email"
-                name="email"
+              <Label htmlFor="contact-email" className="text-sm font-semibold text-chocolate">
+                E-mail
+              </Label>
+              <Input
+                id="contact-email"
                 type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="seu@email.com"
                 autoComplete="email"
-                spellCheck={false}
-                placeholder="exemplo@email.com"
-                value={formData.email}
-                onChange={(e) => {
-                  setFormData({ ...formData, email: e.target.value })
-                  if (errors.email) setErrors({ ...errors, email: undefined })
-                }}
-                className={`w-full px-4 py-3 rounded-2xl bg-[#FAF6F0]/60 border text-[#4A3B32] placeholder:text-[#8A7368]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-colors text-base ${
-                  errors.email ? 'border-[#C05656] bg-red-50/40' : 'border-[#E5D6CD]'
-                }`}
-                aria-invalid={Boolean(errors.email)}
-                aria-describedby={errors.email ? 'erro-email' : undefined}
-                required
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                className="rounded-xl border-linho-dark focus-visible:ring-rosa"
               />
               {errors.email && (
-                <p id="erro-email" className="text-xs text-[#C05656] font-medium pt-0.5">
+                <p
+                  id="contact-email-error"
+                  role="alert"
+                  className="text-xs text-destructive font-medium"
+                >
                   {errors.email}
                 </p>
               )}
             </div>
 
-            {/* Field: Mensagem */}
             <div className="space-y-1.5">
-              <label
-                htmlFor="contato-mensagem"
-                className="block text-sm font-semibold text-[#4A3B32]"
-              >
-                Mensagem ou detalhes da encomenda <span className="text-terracotta">*</span>
-              </label>
-              <textarea
-                id="contato-mensagem"
-                name="message"
-                rows={4}
-                placeholder="Conte-nos para quem é a boneca, se há cores ou roupinhas preferidas..."
-                value={formData.mensagem}
-                onChange={(e) => {
-                  setFormData({ ...formData, mensagem: e.target.value })
-                  if (errors.mensagem) setErrors({ ...errors, mensagem: undefined })
-                }}
-                className={`w-full px-4 py-3 rounded-2xl bg-[#FAF6F0]/60 border text-[#4A3B32] placeholder:text-[#8A7368]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-colors text-base resize-y ${
-                  errors.mensagem ? 'border-[#C05656] bg-red-50/40' : 'border-[#E5D6CD]'
-                }`}
-                aria-invalid={Boolean(errors.mensagem)}
-                aria-describedby={errors.mensagem ? 'erro-mensagem' : undefined}
-                required
+              <Label htmlFor="contact-message" className="text-sm font-semibold text-chocolate">
+                Mensagem
+              </Label>
+              <Textarea
+                id="contact-message"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Conte para a gente o que você está procurando..."
+                rows={5}
+                aria-invalid={!!errors.message}
+                aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                className="rounded-xl border-linho-dark focus-visible:ring-rosa resize-y"
               />
-              {errors.mensagem && (
-                <p id="erro-mensagem" className="text-xs text-[#C05656] font-medium pt-0.5">
-                  {errors.mensagem}
+              {errors.message && (
+                <p
+                  id="contact-message-error"
+                  role="alert"
+                  className="text-xs text-destructive font-medium"
+                >
+                  {errors.message}
                 </p>
               )}
             </div>
 
-            {/* Submit Button */}
-            <div className="pt-2">
-              <Button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full rounded-full bg-terracotta hover:bg-terracotta-hover text-[#FAF6F0] font-semibold py-3.5 text-base shadow-md hover:shadow-lg transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
-              >
-                <Send className="w-4 h-4" />
-                <span>{isSubmitting ? 'Enviando com afeto...' : 'Enviar mensagem'}</span>
-              </Button>
-            </div>
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full sm:w-auto rounded-full bg-rosa hover:bg-rosa-dark text-white font-semibold px-8 py-3 shadow-md hover:shadow-lg transition-all"
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" aria-hidden="true" />
+                  Enviando...
+                </>
+              ) : (
+                <>
+                  <Send className="w-4 h-4 mr-2" aria-hidden="true" />
+                  Enviar mensagem
+                </>
+              )}
+            </Button>
           </form>
 
-          {/* Direct channels below form: WhatsApp and Instagram */}
-          <div className="mt-8 pt-6 border-t border-[#E5D6CD] space-y-4">
-            <p className="text-center text-xs text-[#8A7368] font-medium">
-              Ou se preferir um contato direto agora mesmo:
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              {/* WhatsApp outline button */}
+          {/* Canais diretos */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="bg-rosa-soft rounded-3xl p-6 sm:p-7 border border-rosa/40 space-y-4 reveal">
+              <h3 className="font-serif text-xl font-semibold text-chocolate">Canais diretos</h3>
+              <p className="text-sm text-chocolate/75 leading-relaxed">
+                Prefere conversar agora? Chame no WhatsApp ou veja as novidades no Instagram —
+                costumamos responder rapidinho.
+              </p>
+
               <a
-                href="https://wa.me/5511999998888?text=Olá!%20Vim%20pelo%20site%20da%20Zanjinha%20e%20gostaria%20de%20conversar."
+                href={buildWhatsappLink(WHATSAPP_DEFAULT_MESSAGE)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-2.5 rounded-full border-2 border-sage text-[#4A3B32] hover:bg-[#EDF4EB] hover:border-[#6FA08C] text-sm font-semibold transition-all hover:scale-[1.02]"
+                className="flex items-center gap-3.5 p-4 rounded-2xl bg-white shadow-xs hover:shadow-md transition-all group"
               >
-                <MessageCircle className="w-4 h-4 text-[#6FA08C]" />
-                <span>WhatsApp Ateliê</span>
+                <span className="w-11 h-11 rounded-xl bg-terracotta flex items-center justify-center shrink-0">
+                  <MessageCircle className="w-5 h-5 text-white" />
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold text-chocolate group-hover:text-rosa-dark transition-colors">
+                    WhatsApp {WHATSAPP_DISPLAY}
+                  </span>
+                  <span className="block text-xs text-chocolate/60">
+                    Atendimento de seg. a sáb.
+                  </span>
+                </span>
               </a>
 
-              {/* Instagram outline button */}
               <a
-                href="https://instagram.com"
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-2.5 rounded-full border-2 border-blush text-[#4A3B32] hover:bg-blush/30 hover:border-terracotta text-sm font-semibold transition-all hover:scale-[1.02]"
+                className="flex items-center gap-3.5 p-4 rounded-2xl bg-white shadow-xs hover:shadow-md transition-all group"
               >
-                <Instagram className="w-4 h-4 text-terracotta" />
-                <span>Instagram @zanjinha</span>
+                <span className="w-11 h-11 rounded-xl bg-rosa flex items-center justify-center shrink-0">
+                  <Instagram className="w-5 h-5 text-white" />
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold text-chocolate group-hover:text-rosa-dark transition-colors">
+                    Instagram {INSTAGRAM_HANDLE}
+                  </span>
+                  <span className="block text-xs text-chocolate/60">
+                    Novidades e bastidores do ateliê
+                  </span>
+                </span>
+              </a>
+
+              <a
+                href={`mailto:${EMAIL}`}
+                className="flex items-center gap-3.5 p-4 rounded-2xl bg-white shadow-xs hover:shadow-md transition-all group"
+              >
+                <span className="w-11 h-11 rounded-xl bg-chocolate flex items-center justify-center shrink-0">
+                  <Send className="w-5 h-5 text-linho" />
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold text-chocolate group-hover:text-rosa-dark transition-colors break-all">
+                    {EMAIL}
+                  </span>
+                  <span className="block text-xs text-chocolate/60">
+                    Para parcerias e encomendas maiores
+                  </span>
+                </span>
               </a>
             </div>
-          </div>
-        </div>
-
-        {/* Hand-stitched dashed line pattern divider above footer */}
-        <div className="mt-16 sm:mt-20 pt-6 flex items-center justify-center">
-          <div className="w-full flex items-center justify-center gap-4">
-            <div className="flex-1 border-b-2 border-dashed border-[#E5D6CD]" />
-            <div className="flex items-center gap-2 px-3 text-terracotta text-xs font-script text-xl">
-              <Heart className="w-4 h-4 fill-terracotta" />
-              <span>feito ponto a ponto com amor</span>
-              <Heart className="w-4 h-4 fill-terracotta" />
-            </div>
-            <div className="flex-1 border-b-2 border-dashed border-[#E5D6CD]" />
           </div>
         </div>
       </div>
-
-      {/* Toast Notification (4s auto-dismiss, slide-in-bottom) */}
-      {showToast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-md w-11/12 bg-[#6FA08C] text-[#FAF6F0] px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-3.5 border border-white/20 animate-in slide-in-from-bottom-5 duration-300"
-        >
-          <CheckCircle2 className="w-6 h-6 shrink-0 text-white" />
-          <div className="text-sm">
-            <p className="font-semibold">Mensagem enviada!</p>
-            <p className="text-xs text-white/90">Em breve retornaremos com carinho.</p>
-          </div>
-        </div>
-      )}
     </section>
   )
 }
