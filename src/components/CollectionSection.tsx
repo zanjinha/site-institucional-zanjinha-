@@ -60,12 +60,18 @@ export const CollectionSection: React.FC = () => {
             nossas criações
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-chocolate font-semibold tracking-tight leading-[1.15] reveal">
-            Bonecas de Pano
+            Bonecas feitas para abraçar histórias.
           </h2>
-          <p className="text-base sm:text-lg text-chocolate/80 max-w-2xl mx-auto leading-relaxed reveal">
-            Cada modelo tem sua personalidade — clique em uma boneca para conhecer os materiais, as
-            dimensões e os cuidados. Todas disponíveis sob encomenda.
-          </p>
+          <div className="space-y-3 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-chocolate/80 leading-relaxed reveal">
+              Cada boneca carrega uma identidade, um cuidado e um pedacinho do carinho de quem a
+              criou.
+            </p>
+            <p className="text-base sm:text-lg text-chocolate/80 leading-relaxed reveal">
+              Em breve, novidades e mais criações por aqui. Acompanhe a Zanjinha nas redes sociais
+              para ver cada nova boneca de pertinho.
+            </p>
+          </div>
         </div>
 
         {/* Grid de bonecas */}

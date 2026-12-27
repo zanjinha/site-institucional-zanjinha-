@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { MessageCircle, Instagram, Send, Loader2 } from 'lucide-react'
+import { MessageCircle, Instagram, Facebook, Send, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -12,6 +12,8 @@ import {
   EMAIL,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
+  FACEBOOK_NAME,
+  FACEBOOK_URL,
 } from '@/data/content'
 
 interface FormErrors {
@@ -73,14 +75,14 @@ export const ContactSection: React.FC = () => {
       <div className="max-w-6xl mx-auto relative">
         <div className="text-center space-y-3 mb-12 sm:mb-16">
           <span className="font-script text-2xl sm:text-3xl text-rosa-dark font-medium reveal inline-block">
-            vamos conversar
+            Contato
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-chocolate font-semibold tracking-tight reveal">
-            Contato
+            Vamos conversar?
           </h2>
           <p className="text-base sm:text-lg text-chocolate/75 max-w-2xl mx-auto leading-relaxed reveal">
-            Ficou com vontade de encomendar uma boneca ou tem alguma dúvida? Fale com a gente —
-            responderemos com o mesmo carinho com que costuramos.
+            Ficou com vontade de conhecer melhor as criações da Zanjinha ou tem alguma dúvida? Será
+            um prazer conversar com você.
           </p>
         </div>
 
@@ -230,6 +232,25 @@ export const ContactSection: React.FC = () => {
                   </span>
                   <span className="block text-xs text-chocolate/60">
                     Novidades e bastidores do ateliê
+                  </span>
+                </span>
+              </a>
+
+              <a
+                href={FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3.5 p-4 rounded-2xl bg-white shadow-xs hover:shadow-md transition-all group"
+              >
+                <span className="w-11 h-11 rounded-xl bg-terracotta flex items-center justify-center shrink-0">
+                  <Facebook className="w-5 h-5 text-white" />
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold text-chocolate group-hover:text-rosa-dark transition-colors">
+                    Facebook {FACEBOOK_NAME}
+                  </span>
+                  <span className="block text-xs text-chocolate/60">
+                    Fotos e novidades das bonecas
                   </span>
                 </span>
               </a>

@@ -73,8 +73,9 @@ export const HeroSection: React.FC = () => {
 
             {/* Subtitle */}
             <p className="text-lg sm:text-xl text-chocolate/70 font-normal leading-relaxed max-w-2xl font-sans pt-2">
-              Cada boneca de pano da Zanjinha é única, costurada à mão com carinho para acolher,
-              decorar e fazer companhia. Algodão natural, rostos bordados e afeto em cada ponto.
+              Cada boneca de pano da Zanjinha é única, costurada à mão com carinho e cuidado em cada
+              detalhe para levar afeto, decorar e transformar momentos especiais em lindas
+              lembranças.
             </p>
 
             {/* CTAs */}

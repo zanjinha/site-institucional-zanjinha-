@@ -1,5 +1,3 @@
-import { Header } from '@/components/Header'
-import { Footer } from '@/components/Footer'
 import { HeroSection } from '@/components/HeroSection'
 import { AboutSection } from '@/components/AboutSection'
 import { CollectionSection } from '@/components/CollectionSection'
@@ -8,20 +6,17 @@ import { TestimonialsSection } from '@/components/TestimonialsSection'
 import { ContactSection } from '@/components/ContactSection'
 import { SocialMediaSection } from '@/components/SocialMediaSection'
 
+// Header e Footer vêm do Layout (evita duplicação no rodapé)
 export default function Index() {
   return (
     <>
-      <Header />
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <CollectionSection />
-        <FirstDollSection />
-        <TestimonialsSection />
-        <ContactSection />
-        <SocialMediaSection />
-      </main>
-      <Footer />
+      <HeroSection />
+      <AboutSection />
+      <CollectionSection />
+      <FirstDollSection />
+      <TestimonialsSection />
+      <ContactSection />
+      <SocialMediaSection />
     </>
   )
 }

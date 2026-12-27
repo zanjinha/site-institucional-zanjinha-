@@ -6,7 +6,7 @@ export const buildWhatsappLink = (message: string) =>
 export const WHATSAPP_DEFAULT_MESSAGE =
   'Olá! Vim pelo site da Zanjinha e gostaria de conversar sobre as bonecas de pano.'
 
-export const WHATSAPP_DISPLAY = '(64) 3623-4442'
+export const WHATSAPP_DISPLAY = '+55 6436234442'
 
 export const EMAIL = 'zanjinhacriacoes@gmail.com'
 
@@ -244,4 +244,23 @@ export const FIRST_DOLL_HIGHLIGHTS = [
   'Costura reta',
   'Ideal para iniciantes',
   'Projeto simples e acessível',
+]
+
+export const ABOUT_HIGHLIGHTS = [
+  {
+    title: 'Feito à mão',
+    description: 'Cada peça nasce de horas de trabalho artesanal, do corte ao último ponto.',
+  },
+  {
+    title: 'Cada peça é única',
+    description: 'Nenhuma criação é igual à outra: cada uma carrega sua própria identidade.',
+  },
+  {
+    title: 'Atenção aos detalhes',
+    description: 'Acabamentos cuidadosos, bordados e escolhas de tecido pensados com carinho.',
+  },
+  {
+    title: 'Afeto em cada criação',
+    description: 'Mais do que produtos, criamos peças que guardam sentimentos e histórias.',
+  },
 ]
