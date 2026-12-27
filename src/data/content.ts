@@ -257,7 +257,7 @@ export const ABOUT_HIGHLIGHTS = [
   },
   {
     title: 'Atenção aos detalhes',
-    description: 'Acabamentos cuidadosos, bordados e escolhas de tecido pensados com carinho.',
+    description: 'Acabamentos cuidadosos, bordados e escolhas de tecido pensados com carinho',
   },
   {
     title: 'Afeto em cada criação',
