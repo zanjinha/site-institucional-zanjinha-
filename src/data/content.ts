@@ -1,4 +1,7 @@
 import bonecasRosasImg from '../assets/zan-trio-rosa-f515e.jpg'
+import princesaLilasImg from '../assets/zan-princesa-lilas-0382e.jpg'
+import pernudaImg from '../assets/zan-pernuda-0162f.jpg'
+import bailarinaImg from '../assets/zan-bailarina-e71e2.jpg'
 
 export const WHATSAPP_URL_BASE = 'https://wa.me/556436234442'
 
@@ -85,7 +88,7 @@ export const PRODUCTS: Product[] = [
     ],
     dimensions: 'Aprox. 42 cm de altura',
     care: 'Limpeza localizada com pano úmido. Evitar imersão em água para preservar a coroa e os bordados.',
-    image: 'https://img.usecurling.com/p/800/800?q=lilac+doll+dress&color=purple',
+    image: princesaLilasImg,
     accentColor: '#B58BB6',
   },
   {
@@ -104,7 +107,7 @@ export const PRODUCTS: Product[] = [
     ],
     dimensions: 'Aprox. 50 cm de altura (com pernas alongadas)',
     care: 'Limpeza com pano úmido e sabão neutro. Não torcer as pernas ao secar; secar na horizontal.',
-    image: 'https://img.usecurling.com/p/800/800?q=long+legged+cloth+doll&color=orange',
+    image: pernudaImg,
     accentColor: '#C98D74',
   },
   {
@@ -142,7 +145,7 @@ export const PRODUCTS: Product[] = [
     ],
     dimensions: 'Aprox. 38 cm de altura',
     care: 'Limpeza com pano úmido, sem esfregar o tule. Secar à sombra, deitado, para manter o formato do tutu.',
-    image: 'https://img.usecurling.com/p/800/800?q=ballet+doll+tutu&color=pink',
+    image: bailarinaImg,
     accentColor: '#E8A9B8',
   },
   {
