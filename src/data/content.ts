@@ -1,3 +1,5 @@
+import bonecasRosasImg from '../assets/zan-trio-rosa-f515e.jpg'
+
 export const WHATSAPP_URL_BASE = 'https://wa.me/556436234442'
 
 export const buildWhatsappLink = (message: string) =>
@@ -64,7 +66,7 @@ export const PRODUCTS: Product[] = [
     ],
     dimensions: 'Aprox. 40 cm de altura',
     care: 'Limpeza com pano levemente umedecido e sabão neutro. Não lavar na máquina; secar à sombra.',
-    image: 'https://img.usecurling.com/p/800/800?q=rag+doll+handmade&color=pink',
+    image: bonecasRosasImg,
     accentColor: '#D97A8D',
   },
   {
