@@ -125,7 +125,7 @@ export const HeroSection: React.FC = () => {
               <div className="relative rounded-[36px] overflow-hidden p-3 bg-white/70 backdrop-blur-xs border-2 border-linho-dark shadow-xl">
                 <div className="relative aspect-4/5 sm:aspect-square lg:aspect-4/5 overflow-hidden rounded-[28px] bg-linho-dark">
                   <img
-                    src="https://img.usecurling.com/p/800/1000?q=rag+doll+handmade&color=pink"
+                    src="/visual-edits/img-20170713-142141367-f4d1bc31.jpg"
                     alt="Boneca de pano artesanal Zanjinha vestindo vestido em tons de rosa antigo"
                     width={800}
                     height={1000}
