@@ -2,6 +2,8 @@ import bonecasRosasImg from '../assets/zan-trio-rosa-f515e.jpg'
 import princesaLilasImg from '../assets/zan-princesa-lilas-0382e.jpg'
 import pernudaImg from '../assets/zan-pernuda-0162f.jpg'
 import bailarinaImg from '../assets/zan-bailarina-e71e2.jpg'
+import princesaVermelhaImg from '../assets/zan-princesa-vermelha-b69ad.jpg'
+import puxaSacoImg from '../assets/boneca-de-pano-com-colher-564fe.png'
 
 export const WHATSAPP_URL_BASE = 'https://wa.me/556436234442'
 
@@ -126,7 +128,7 @@ export const PRODUCTS: Product[] = [
     ],
     dimensions: 'Aprox. 42 cm de altura',
     care: 'Limpeza a seco ou com pano levemente umedecido. Guardar protegida da luz solar direta.',
-    image: 'https://img.usecurling.com/p/800/800?q=red+dress+doll&color=red',
+    image: princesaVermelhaImg,
     accentColor: '#C05F73',
   },
   {
@@ -164,7 +166,7 @@ export const PRODUCTS: Product[] = [
     ],
     dimensions: 'Aprox. 45 cm de altura • saia com boa capacidade interna',
     care: 'Esvaziar antes da limpeza. Passar o pano úmido apenas no corpo e na cabeça; não lavar o saque na máquina.',
-    image: 'https://img.usecurling.com/p/800/800?q=fabric+storage+doll&color=orange',
+    image: puxaSacoImg,
     accentColor: '#5B4036',
   },
 ]

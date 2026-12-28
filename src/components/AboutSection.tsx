@@ -1,6 +1,7 @@
 import React from 'react'
 import { Hand, Sparkles, Heart, Flower2 } from 'lucide-react'
 import { ABOUT_HIGHLIGHTS } from '@/data/content'
+import atelierGroupImg from '../assets/bonecas-de-pano-em-exposicao-aconchegante-92c49.png'
 
 // Ícones na mesma ordem de ABOUT_HIGHLIGHTS
 const HIGHLIGHT_ICONS = [Hand, Sparkles, Flower2, Heart]
@@ -41,7 +42,7 @@ export const AboutSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Foto (área reservada: trocar o src por uma foto do ateliê) */}
+        {/* Foto do ateliê */}
         <div className="relative w-full max-w-3xl mx-auto reveal">
           <div
             aria-hidden="true"
@@ -50,10 +51,10 @@ export const AboutSection: React.FC = () => {
           <div className="relative rounded-[30px] overflow-hidden p-3 bg-white border-2 border-linho-dark shadow-xl">
             <div className="aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-linho-dark">
               <img
-                src="https://img.usecurling.com/p/1200/900?q=sewing+hands+craft&color=pink"
-                alt="Mãos da artesã da Zanjinha costurando uma boneca de pano"
-                width={1200}
-                height={900}
+                src={atelierGroupImg}
+                alt="Grupo de bonecas de pano artesanais da Zanjinha"
+                width={1536}
+                height={1024}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover"
