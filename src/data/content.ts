@@ -61,7 +61,7 @@ export const PRODUCTS: Product[] = [
     shortDescription:
       'A boneca de pano tradicional do ateliê, com vestidinho rosa e laço delicado.',
     fullDescription:
-      'O Trio de bonecas é o coração do ateliê: corpo em algodão cru, cabelos de lã trançada e um vestidinho em tons de rosa antigo com laço costurado à mão. Cada rosto é bordado ponto a ponto, o que torna nenhuma boneca igual à outra.',
+      'O Trio de bonecas é o coração do ateliê: corpo em algodão cru, cabelos de lã trançada e um vestidinho em tons de rosa antigo com laço costurado à mão. Cada boneca do Trio tem o rosto bordado ponto a ponto, o que torna nenhuma delas igual à outra.',
     materials: [
       'Corpo em algodão cru 100% macio',
       'Vestido em tricoline com detalhes em renda',
@@ -80,7 +80,7 @@ export const PRODUCTS: Product[] = [
     subtitle: 'Vestido lilás com coroa de tecido',
     shortDescription: 'Delicada princesa de pano com vestido lilás, babados e coroa bordada.',
     fullDescription:
-      'A Boneca Elisa veste um vestido em tom lilás suave com camadas de babados e uma pequena coroa de tecido costurada na cabeça. Ideal para quem busca um presente sofisticado e cheio de charme.',
+      'A Boneca Elisa veste um vestido em tom lilás suave com camadas de babados e uma pequena coroa de tecido costurada na cabeça. Ideal para quem busca um presente sofisticado e cheio de charme, e para quem quer levar a Elisa para casa.',
     materials: [
       'Vestido em tricoline lilás com babados',
       'Coroa em tecido dourado suave',
@@ -118,7 +118,7 @@ export const PRODUCTS: Product[] = [
     subtitle: 'Vestido vermelho de festa',
     shortDescription: 'Elegante princesa com vestido vermelho, renda e detalhes em dourado.',
     fullDescription:
-      'A Princesa Fofuxa é feita para ocasiões especiais: vestido em tom vermelho profundo com barra de renda e cintinho dourado. Uma peça de destaque para colecionadores e para quem quer presentear com sofisticação.',
+      'A Princesa Fofuxa é feita para ocasiões especiais: vestido em tom vermelho profundo com barra de renda e cintinho dourado. Uma peça de destaque para colecionadores e para quem quer presentear com sofisticação, levando a Fofuxa para uma data que merece brilho.',
     materials: [
       'Vestido em tricoline vermelho com renda',
       'Cinto em fita de gorgurão dourada',
