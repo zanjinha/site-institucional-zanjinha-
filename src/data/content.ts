@@ -56,12 +56,12 @@ export interface AtelierStep {
 export const PRODUCTS: Product[] = [
   {
     id: 'bonecas-rosas',
-    name: 'Bonecas Rosas',
+    name: 'Trio de bonecas',
     subtitle: 'Clássica em tons de rosa antigo',
     shortDescription:
       'A boneca de pano tradicional do ateliê, com vestidinho rosa e laço delicado.',
     fullDescription:
-      'A Bonecas Rosas é o coração do ateliê: corpo em algodão cru, cabelos de lã trançada e um vestidinho em tons de rosa antigo com laço costurado à mão. Cada rosto é bordado ponto a ponto, o que torna nenhuma boneca igual à outra.',
+      'O Trio de bonecas é o coração do ateliê: corpo em algodão cru, cabelos de lã trançada e um vestidinho em tons de rosa antigo com laço costurado à mão. Cada rosto é bordado ponto a ponto, o que torna nenhuma boneca igual à outra.',
     materials: [
       'Corpo em algodão cru 100% macio',
       'Vestido em tricoline com detalhes em renda',
@@ -76,11 +76,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'princesa-lilas',
-    name: 'Princesa Lilás',
+    name: 'Boneca Elisa',
     subtitle: 'Vestido lilás com coroa de tecido',
     shortDescription: 'Delicada princesa de pano com vestido lilás, babados e coroa bordada.',
     fullDescription:
-      'A Princesa Lilás veste um vestido em tom lilás suave com camadas de babados e uma pequena coroa de tecido costurada na cabeça. Ideal para quem busca um presente sofisticado e cheio de charme.',
+      'A Boneca Elisa veste um vestido em tom lilás suave com camadas de babados e uma pequena coroa de tecido costurada na cabeça. Ideal para quem busca um presente sofisticado e cheio de charme.',
     materials: [
       'Vestido em tricoline lilás com babados',
       'Coroa em tecido dourado suave',
@@ -114,11 +114,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'princesa-vermelha',
-    name: 'Princesa Vermelha',
+    name: 'Princesa Fofuxa',
     subtitle: 'Vestido vermelho de festa',
     shortDescription: 'Elegante princesa com vestido vermelho, renda e detalhes em dourado.',
     fullDescription:
-      'A Princesa Vermelha é feita para ocasiões especiais: vestido em tom vermelho profundo com barra de renda e cintinho dourado. Uma peça de destaque para colecionadores e para quem quer presentear com sofisticação.',
+      'A Princesa Fofuxa é feita para ocasiões especiais: vestido em tom vermelho profundo com barra de renda e cintinho dourado. Uma peça de destaque para colecionadores e para quem quer presentear com sofisticação.',
     materials: [
       'Vestido em tricoline vermelho com renda',
       'Cinto em fita de gorgurão dourada',
@@ -233,14 +233,15 @@ export const ATELIER_STEPS: AtelierStep[] = [
   },
   {
     number: '02',
-    title: 'Corte e costura à mão',
-    description: 'Cada ponto feito devagar, um a um, com carinho.',
+    title: 'Corte e costura',
+    description: 'Feitas à mão e à máquina, com cuidado em cada costura e acabamento.',
     icon: 'needle',
   },
   {
     number: '03',
-    title: 'Recheio e bordado do rosto',
-    description: 'Enchimento macio, olhinhos bordados e toque final.',
+    title: 'Recheio e rostinho',
+    description:
+      'Enchimento macio e finalização cuidadosa do rostinho com pintura delicada ou aplicação de miçangas para dar expressão e personalidade.',
     icon: 'heart',
   },
 ]

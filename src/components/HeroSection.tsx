@@ -60,8 +60,8 @@ export const HeroSection: React.FC = () => {
                 “
               </span>
               <h1 className="relative font-serif text-4xl sm:text-5xl lg:text-6xl text-chocolate font-semibold tracking-tight leading-[1.12]">
-                Lindas em sua essência,{' '}
-                <span className="text-rosa-dark italic">cada arte uma identidade.</span>
+                Artesanato que transforma carinho{' '}
+                <span className="text-rosa-dark italic">em memórias.</span>
               </h1>
               <span
                 aria-hidden="true"
