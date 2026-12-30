@@ -81,6 +81,9 @@ const ELISA_MATERIALS: string[] = [
   'Sapatinhos em feltro',
 ]
 
+/** Materiais do Kit Bonecas Elisa (sem menção à cor do vestido) */
+const KIT_MATERIALS: string[] = ['Vestido em tricoline 100% algodão', ...ELISA_MATERIALS.slice(1)]
+
 const ELISA_COLOR_SWATCHES: ColorSwatch[] = [
   { name: 'Lilás', hex: '#B58BB6' },
   { name: 'Rosa', hex: '#D97A8D' },
@@ -95,12 +98,12 @@ export const PRODUCTS: Product[] = [
     name: 'Kit Bonecas Elisa',
     subtitle: 'Três tamanhos, três encantos, uma coleção cheia de carinho.',
     shortDescription:
-      'A boneca de pano tradicional do ateliê, com vestidinho rosa e laço delicado.',
+      'A boneca de pano tradicional perfeita para decorar e para quem quer presentear.',
     fullDescription: [
       'O Kit Bonecas Elisa reúne três bonecas artesanais em tamanhos diferentes, com cabelos de lã e vestidinhos delicados, formando uma composição harmoniosa e cheia de personalidade.',
       'A combinação em rosa antigo é a preferida, mas você pode escolher outras cores para criar um conjunto que combine com seu estilo e sua decoração.',
     ],
-    materials: ELISA_MATERIALS,
+    materials: KIT_MATERIALS,
     dimensions: '48 cm, 38 cm e 28 cm.',
     care: 'Limpar delicadamente com pano levemente umedecido e sabão neutro.',
     colorNote: [
@@ -128,7 +131,7 @@ export const PRODUCTS: Product[] = [
     id: 'princesa-lilas',
     name: 'Boneca Elisa',
     subtitle: 'Delicadeza nos detalhes, charme em cada pedacinho.',
-    shortDescription: 'Delicada boneca de pano com vestido lilás estampado e renda bordada.',
+    shortDescription: 'Delicada boneca de pano com vestido estampado e renda bordada.',
     fullDescription: [
       'A Boneca Elisa encanta pelo vestido estampado em tom lilás suave, com delicada renda bordada na barra. Seus cabelos longos e claros completam o visual romântico, tornando-a uma peça especial para presentear, decorar e guardar com carinho.',
       'Uma criação artesanal que transforma pequenos detalhes em grandes encantos.',

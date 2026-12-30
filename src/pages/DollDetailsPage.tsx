@@ -103,14 +103,16 @@ export default function DollDetailsPage() {
         {/* Detalhes da boneca */}
         <article className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 pb-16 sm:pb-24">
           {/* Foto grande */}
-          <div className="relative rounded-3xl overflow-hidden bg-linho-dark shadow-elevation aspect-4/5 max-h-[70dvh] w-full">
+          <div className="relative rounded-3xl overflow-hidden bg-linho-dark shadow-elevation aspect-4/5 w-full lg:sticky lg:top-28">
             <img
               src={doll.image}
               alt={`Boneca artesanal ${doll.name} — ${doll.subtitle}`}
-              width={800}
-              height={1000}
+              width={1200}
+              height={1500}
+              sizes="(min-width: 1024px) 560px, 100vw"
+              fetchPriority="high"
               decoding="async"
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-cover object-center"
             />
             <span className="absolute top-4 right-4 bg-white/90 backdrop-blur-xs text-[11px] font-semibold text-chocolate px-3 py-1.5 rounded-full border border-linho-dark">
               sob encomenda
