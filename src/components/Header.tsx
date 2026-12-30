@@ -113,16 +113,16 @@ export const Header: React.FC<HeaderProps> = ({ onOrderClick }) => {
             className="group flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rosa rounded-lg py-1 px-1.5"
             aria-label="Zanjinha - Início"
           >
-            {/* Recorte só do nome "Zanjinha" (sem o slogan): o wrapper mostra a região
-                x 200–1340 e y 330–740 do arquivo original, que não é alterado */}
-            <span className="relative block h-14 sm:h-16 aspect-[1140/410] overflow-hidden transition-transform group-hover:scale-[1.02]">
+            {/* Recorte com a bonequinha inteira, o pontilhado e o nome "Zanjinha" (sem o slogan):
+                o wrapper mostra a região x 200–1345 e y 145–745 do arquivo original, que não é alterado */}
+            <span className="relative block h-20 sm:h-24 aspect-[1145/600] overflow-hidden transition-transform group-hover:scale-[1.02]">
               <img
                 src="https://dagtlwojkqyivnjgveda.supabase.co/storage/v1/object/public/message-attachments/0bf9e6f9-37b3-47f4-a088-69fc8489239d/nova-logo-zanjinha-d536f.png"
                 alt=""
                 width={1536}
                 height={1024}
-                className="absolute left-0 top-0 h-auto w-[134.74%] max-w-none mix-blend-multiply"
-                style={{ transform: 'translate(-13.02%, -32.23%)' }}
+                className="absolute left-0 top-0 h-auto w-[134.15%] max-w-none mix-blend-multiply"
+                style={{ transform: 'translate(-13.02%, -14.16%)' }}
               />
             </span>
           </a>
