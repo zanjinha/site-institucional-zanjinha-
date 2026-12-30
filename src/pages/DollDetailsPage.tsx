@@ -103,7 +103,8 @@ export default function DollDetailsPage() {
         {/* Detalhes da boneca */}
         <article className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 pb-16 sm:pb-24">
           {/* Foto grande */}
-          <div className="relative rounded-3xl overflow-hidden bg-linho-dark shadow-elevation aspect-4/5 w-full lg:sticky lg:top-28">
+          {/* Em lg a altura é limitada à viewport (descontando o topo fixo), para a foto caber inteira em notebooks de tela baixa */}
+          <div className="relative rounded-3xl overflow-hidden bg-linho-dark shadow-elevation aspect-4/5 w-full lg:sticky lg:top-28 lg:aspect-auto lg:h-[calc(100dvh-8.5rem)]">
             <img
               src={doll.image}
               alt={`Boneca artesanal ${doll.name} — ${doll.subtitle}`}
@@ -112,7 +113,7 @@ export default function DollDetailsPage() {
               sizes="(min-width: 1024px) 560px, 100vw"
               fetchPriority="high"
               decoding="async"
-              className="absolute inset-0 w-full h-full object-cover object-center"
+              className="absolute inset-0 w-full h-full object-cover object-center lg:object-contain"
             />
             <span className="absolute top-4 right-4 bg-white/90 backdrop-blur-xs text-[11px] font-semibold text-chocolate px-3 py-1.5 rounded-full border border-linho-dark">
               sob encomenda
