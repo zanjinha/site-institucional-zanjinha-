@@ -70,43 +70,82 @@ export interface AtelierStep {
   icon: 'scissors' | 'needle' | 'heart'
 }
 
+/** Materiais compartilhados pela Boneca Elisa e pelo Kit Bonecas Elisa */
+const ELISA_MATERIALS: string[] = [
+  'Vestido em tricoline 100% algodão, com estampa em tom lilás',
+  'Renda bordada aplicada na barra do vestido',
+  'Corpo delicado confeccionado em malha',
+  'Cabelos longos em lã clara, presos delicadamente na parte central',
+  'Enchimento em fibra siliconada',
+  'Rostinho pintado à mão',
+  'Sapatinhos em feltro',
+]
+
+const ELISA_COLOR_SWATCHES: ColorSwatch[] = [
+  { name: 'Lilás', hex: '#B58BB6' },
+  { name: 'Rosa', hex: '#D97A8D' },
+  { name: 'Vermelho', hex: '#B5443F' },
+  { name: 'Laranja', hex: '#E08A4B' },
+  { name: 'Azul', hex: '#7A9CC6' },
+]
+
 export const PRODUCTS: Product[] = [
   {
     id: 'bonecas-rosas',
-    name: 'Trio de bonecas',
-    subtitle: 'Clássica em tons de rosa antigo',
+    name: 'Kit Bonecas Elisa',
+    subtitle: 'Três tamanhos, três encantos, uma coleção cheia de carinho.',
     shortDescription:
       'A boneca de pano tradicional do ateliê, com vestidinho rosa e laço delicado.',
-    fullDescription:
-      'O Trio de bonecas é o coração do ateliê: corpo em algodão cru, cabelos de lã trançada e um vestidinho em tons de rosa antigo com laço costurado à mão. Cada boneca do Trio tem o rosto bordado ponto a ponto, o que torna nenhuma delas igual à outra.',
-    materials: [
-      'Corpo em algodão cru 100% macio',
-      'Vestido em tricoline com detalhes em renda',
-      'Cabelos em lã fiada à mão',
-      'Enchimento em fibra siliconada antialérgica',
-      'Rosto bordado à mão com fio de algodão',
+    fullDescription: [
+      'O Kit Bonecas Elisa reúne três bonecas artesanais em tamanhos diferentes, com cabelos de lã e vestidinhos delicados, formando uma composição harmoniosa e cheia de personalidade.',
+      'A combinação em rosa antigo é a preferida, mas você pode escolher outras cores para criar um conjunto que combine com seu estilo e sua decoração.',
     ],
-    dimensions: 'Aprox. 40 cm de altura',
-    care: 'Limpeza com pano levemente umedecido e sabão neutro. Não lavar na máquina; secar à sombra.',
+    materials: ELISA_MATERIALS,
+    dimensions: '48 cm, 38 cm e 28 cm.',
+    care: 'Limpar delicadamente com pano levemente umedecido e sabão neutro.',
+    colorNote: [
+      'Não lavar na máquina.',
+      'Secar à sombra.',
+      'As roupinhas podem ser lavadas separadamente à mão, com delicadeza.',
+    ],
+    colorChoice: {
+      title: 'Escolha sua cor',
+      options: 'Lilás, rosa antigo, rosa, vermelho, laranja ou azul.',
+      swatches: [
+        { name: 'Lilás', hex: '#B58BB6' },
+        { name: 'Rosa antigo', hex: '#C9A0A8' },
+        { name: 'Rosa', hex: '#D97A8D' },
+        { name: 'Vermelho', hex: '#B5443F' },
+        { name: 'Laranja', hex: '#E08A4B' },
+        { name: 'Azul', hex: '#7A9CC6' },
+      ],
+      note: 'A tonalidade dos tecidos será escolhida com carinho, seguindo a cor de sua preferência para tornar seu Kit Bonecas Elisa ainda mais especial.',
+    },
     image: bonecasRosasImg,
     accentColor: '#D97A8D',
   },
   {
     id: 'princesa-lilas',
     name: 'Boneca Elisa',
-    subtitle: 'Vestido lilás com coroa de tecido',
-    shortDescription: 'Delicada princesa de pano com vestido lilás, babados e coroa bordada.',
-    fullDescription:
-      'A Boneca Elisa veste um vestido em tom lilás suave com camadas de babados e uma pequena coroa de tecido costurada na cabeça. Ideal para quem busca um presente sofisticado e cheio de charme, e para quem quer levar a Elisa para casa.',
-    materials: [
-      'Vestido em tricoline lilás com babados',
-      'Coroa em tecido dourado suave',
-      'Corpo em algodão cru natural',
-      'Enchimento em fibra siliconada',
-      'Bordado manual no rosto e nos pés',
+    subtitle: 'Delicadeza nos detalhes, charme em cada pedacinho.',
+    shortDescription: 'Delicada boneca de pano com vestido lilás estampado e renda bordada.',
+    fullDescription: [
+      'A Boneca Elisa encanta pelo vestido estampado em tom lilás suave, com delicada renda bordada na barra. Seus cabelos longos e claros completam o visual romântico, tornando-a uma peça especial para presentear, decorar e guardar com carinho.',
+      'Uma criação artesanal que transforma pequenos detalhes em grandes encantos.',
     ],
-    dimensions: 'Aprox. 42 cm de altura',
-    care: 'Limpeza localizada com pano úmido. Evitar imersão em água para preservar a coroa e os bordados.',
+    materials: ELISA_MATERIALS,
+    dimensions: 'Aproximadamente 49 cm de altura.',
+    care: 'Fazer a limpeza do corpo com pano úmido.',
+    colorNote: [
+      'Evitar mergulhar a boneca na água.',
+      'O vestido pode ser retirado e lavado separadamente à mão, com delicadeza.',
+    ],
+    colorChoice: {
+      title: 'Escolha sua cor',
+      options: 'Lilás, rosa, vermelho, laranja ou azul.',
+      swatches: ELISA_COLOR_SWATCHES,
+      note: 'A tonalidade dos tecidos será escolhida com carinho, respeitando a cor de sua preferência e mantendo a delicadeza que torna cada Boneca Elisa especial.',
+    },
     image: princesaLilasImg,
     accentColor: '#B58BB6',
   },
