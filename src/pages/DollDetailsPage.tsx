@@ -5,6 +5,7 @@ import { ArrowLeft, HeartHandshake, Home, MessageCircle, Ruler, Shirt } from 'lu
 import { buildWhatsappLink, PRODUCTS } from '@/data/content'
 import { Button } from '@/components/ui/button'
 import { StitchedHeart } from '@/components/StitchedHeart'
+import { ColorChoiceBlock } from '@/components/ColorChoiceBlock'
 
 export default function DollDetailsPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -182,6 +183,8 @@ export default function DollDetailsPage() {
                   <p className="font-script text-xl text-rosa-dark pl-7.5">{doll.colorNote}</p>
                 ))}
             </section>
+
+            {doll.colorChoice && <ColorChoiceBlock {...doll.colorChoice} />}
 
             {/* CTA WhatsApp */}
             <div className="pt-2 space-y-2">

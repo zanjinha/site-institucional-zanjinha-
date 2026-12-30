@@ -35,8 +35,22 @@ export interface Product {
   care: string
   /** Linha(s) extra exibida(s) logo abaixo dos cuidados (opcional; array = uma linha por item) */
   colorNote?: string | string[]
+  /** Bloco "Escolha sua cor" logo abaixo dos cuidados (opcional; só a Pernuda usa) */
+  colorChoice?: ColorChoice
   image: string
   accentColor: string
+}
+
+export interface ColorSwatch {
+  name: string
+  hex: string
+}
+
+export interface ColorChoice {
+  title: string
+  options: string
+  swatches?: ColorSwatch[]
+  note: string
 }
 
 export interface Testimonial {
@@ -99,19 +113,37 @@ export const PRODUCTS: Product[] = [
   {
     id: 'boneca-pernuda',
     name: 'Boneca Pernuda',
-    subtitle: 'Pernas compridas para abraçar',
+    subtitle: 'Pernas compridas, encanto de sobra e abraços cheios de carinho.',
     shortDescription: 'De pernas compridas e corpo macio, perfeita para decorar e abraçar.',
-    fullDescription:
-      'A Boneca Pernuda tem o corpo alongado e as pernas compridas que dão o nome ao modelo. Ótima para decorar prateleiras, berços (sempre fora do alcance dos menores) e para aqueles abraços que só uma boneca de pano sabe dar.',
+    fullDescription: [
+      'A Boneca Pernuda encanta pelo corpo alongado e pelas pernas compridas, características que dão personalidade a esse modelo. Ideal para decorar prateleiras, camas e ambientes infantis, também é uma companheira especial para as brincadeiras e os momentos de carinho.',
+      'Uma boneca cheia de charme, feita para decorar, brincar e abraçar!',
+    ],
     materials: [
       'Corpo alongado em algodão cru',
-      'Calcinha e sapatinhos costurados à mão',
-      'Cabelos em lã ou laço de tecido',
-      'Enchimento firme em fibra siliconada',
-      'Costura dupla reforçada',
+      'Calcinha e sapatinhos costurados à peça',
+      'Cabelos em lã ou detalhes com laços de tecido',
+      'Enchimento em fibra siliconada',
+      'Costuras reforçadas para maior resistência',
     ],
-    dimensions: 'Aprox. 50 cm de altura (com pernas alongadas)',
-    care: 'Limpeza com pano úmido e sabão neutro. Não torcer as pernas ao secar; secar na horizontal.',
+    dimensions: 'Aproximadamente 78 cm de altura, incluindo as pernas alongadas.',
+    care: 'Não lavar na máquina.',
+    colorNote: [
+      'Limpar delicadamente com pano úmido e sabão neutro.',
+      'Não torcer as pernas durante a secagem.',
+    ],
+    colorChoice: {
+      title: 'Escolha sua cor',
+      options: 'Lilás, rosa, vermelho, laranja ou azul.',
+      swatches: [
+        { name: 'Lilás', hex: '#B58BB6' },
+        { name: 'Rosa', hex: '#D97A8D' },
+        { name: 'Vermelho', hex: '#B5443F' },
+        { name: 'Laranja', hex: '#E08A4B' },
+        { name: 'Azul', hex: '#7A9CC6' },
+      ],
+      note: 'A tonalidade dos tecidos será escolhida com carinho, seguindo a cor de sua preferência para tornar sua Boneca Pernuda ainda mais especial.',
+    },
     image: pernudaImg,
     accentColor: '#C98D74',
   },
@@ -169,8 +201,8 @@ export const PRODUCTS: Product[] = [
       'Corpo e cabeça único em algodão cru',
       'Cordão interno para abertura e fechamento do compartimento',
       'Abertura abaixo do avental para facilitar a guarda das sacolas e sacos',
-      'Corpo com enchimento macio.',
-      'Rosto com pintura artesanal à mão.',
+      'Corpo com enchimento macio',
+      'Rosto com pintura artesanal à mão',
     ],
     dimensions:
       'Aproximadamente 55 cm de altura. Saia com bom espaço interno para armazenar sacolas.',
