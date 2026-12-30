@@ -25,7 +25,7 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
           {/* Marca */}
           <div className="md:col-span-6 space-y-3">
-            <div className="inline-block rounded-2xl bg-linho p-4 sm:p-6 shadow-md ring-1 ring-white/10">
+            <div className="flex w-fit items-center justify-center rounded-2xl bg-linho p-4 sm:p-6 shadow-md ring-1 ring-white/10">
               <img
                 src="https://dagtlwojkqyivnjgveda.supabase.co/storage/v1/object/public/message-attachments/0bf9e6f9-37b3-47f4-a088-69fc8489239d/nova-logo-zanjinha-d536f.png"
                 alt="Zanjinha - Artesanato com afeto"
@@ -33,7 +33,7 @@ export const Footer: React.FC = () => {
                 height={1024}
                 loading="lazy"
                 decoding="async"
-                className="block w-[min(100%,20rem)] sm:w-[min(100%,26rem)] h-auto"
+                className="block mx-auto w-[min(100%,20rem)] sm:w-[min(100%,26rem)] h-auto"
               />
             </div>
             <p className="font-script text-xl sm:text-2xl text-rosa-soft leading-snug">
