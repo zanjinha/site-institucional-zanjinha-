@@ -32,8 +32,8 @@ export interface Product {
   materials: string[]
   dimensions: string
   care: string
-  /** Linha extra exibida logo abaixo dos cuidados (opcional) */
-  colorNote?: string
+  /** Linha(s) extra exibida(s) logo abaixo dos cuidados (opcional; array = uma linha por item) */
+  colorNote?: string | string[]
   image: string
   accentColor: string
 }
@@ -140,16 +140,17 @@ export const PRODUCTS: Product[] = [
     subtitle: 'Tutu de tule e sapatilha de ponta',
     shortDescription: 'Graciosa bailarina com tutu de tule, sapatilhas e cabelo no coque.',
     fullDescription:
-      'A Bailarina usa um tutu de tule em tons neutros, sapatilhas de ponta costuradas à mão e o cabelo preso em um coque com laço. Delicada e graciosa, encanta crianças e adultos que amam a dança.',
+      'A Bailarina usa um tutu de tule em tons neutros, sapatilhas pintadas à mão e o cabelo preso ou curtos. Delicada e graciosa, encanta crianças e adultos que amam a dança.',
     materials: [
       'Tutu em tule de camadas suaves',
-      'Sapatilhas de feltro com fitas',
-      'Corpo em algodão cru macio',
+      'Sapatilhas com fitas',
+      'Corpo em tricoline',
       'Enchimento em fibra siliconada',
-      'Coque de lã fixado à mão',
+      'Cabelo de lã',
     ],
     dimensions: 'Aprox. 38 cm de altura',
     care: 'Limpeza com pano úmido, sem esfregar o tule. Secar à sombra, deitado, para manter o formato do tutu.',
+    colorNote: ['Escolha a cor: vermelha, rosa ou lilás.', 'Cabelo: cor marrom ou tom claro.'],
     image: bailarinaImg,
     accentColor: '#E8A9B8',
   },
