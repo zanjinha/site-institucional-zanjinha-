@@ -32,6 +32,8 @@ export interface Product {
   materials: string[]
   dimensions: string
   care: string
+  /** Linha extra exibida logo abaixo dos cuidados (opcional) */
+  colorNote?: string
   image: string
   accentColor: string
 }
@@ -118,16 +120,17 @@ export const PRODUCTS: Product[] = [
     subtitle: 'Vestido vermelho de festa',
     shortDescription: 'Elegante princesa com vestido vermelho, renda e detalhes em dourado.',
     fullDescription:
-      'A Princesa Fofuxa é feita para ocasiões especiais: vestido em tom vermelho profundo com barra de renda e cintinho dourado. Uma peça de destaque para colecionadores e para quem quer presentear com sofisticação, levando a Fofuxa para uma data que merece brilho.',
+      'A Princesa Fofuxa é feita para ocasiões especiais: vestido em tom vermelho profundo com barra de renda e cintinho dourado. Uma peça de destaque para colecionadores, decoração e para quem quer presentear com sofisticação, levando a Fofuxa para uma data que merece brilho.',
     materials: [
-      'Vestido em tricoline vermelho com renda',
-      'Cinto em fita de gorgurão dourada',
-      'Corpo em algodão cru natural',
+      'Vestido em cetim vermelho com renda guipir',
+      'Cinto em fita de gorgurão ou cetim dourada',
+      'Corpo em malha',
       'Enchimento em fibra siliconada',
-      'Rosto bordado à mão',
+      'Rosto pintado à mão',
     ],
-    dimensions: 'Aprox. 42 cm de altura',
-    care: 'Limpeza a seco ou com pano levemente umedecido. Guardar protegida da luz solar direta.',
+    dimensions: 'Aprox. 47 cm de altura',
+    care: 'Limpeza a seco ou com pano levemente umedecido. Guardar protegida da luz solar direta. No cabelo, evite escova ou pente agressivo; desembarace com os dedos.',
+    colorNote: 'Escolha a cor: vermelha, rosa ou lilás.',
     image: princesaVermelhaImg,
     accentColor: '#C05F73',
   },
@@ -227,8 +230,8 @@ export const TESTIMONIALS: Testimonial[] = [
 export const ATELIER_STEPS: AtelierStep[] = [
   {
     number: '01',
-    title: 'Escolha dos tecidos',
-    description: 'Algodões e linhos selecionados pelo tato e pela cor.',
+    title: 'Tecidos escolhidos com carinho',
+    description: 'Algodões 100%, cetins, malhas e tules selecionados pela beleza, cor e textura.',
     icon: 'scissors',
   },
   {

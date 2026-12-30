@@ -19,7 +19,7 @@ export const AtelierSection: React.FC = () => {
             viewBox="0 0 200 200"
             className="w-full h-full animate-girar-lento motion-reduce:animate-none"
             role="img"
-            aria-label="Selo giratório: 100% feito à mão"
+            aria-label="Selo giratório: Artesanal"
           >
             <defs>
               <path
@@ -45,7 +45,7 @@ export const AtelierSection: React.FC = () => {
               fontFamily="'Nunito Sans', sans-serif"
             >
               <textPath href="#selo-circulo" startOffset="0%">
-                100% FEITO À MÃO • ZANJINHA •
+                ARTESANAL • ZANJINHA •
               </textPath>
             </text>
           </svg>

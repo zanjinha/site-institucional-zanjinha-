@@ -166,6 +166,9 @@ export default function DollDetailsPage() {
                   <strong className="text-chocolate font-semibold">Cuidados:</strong> {doll.care}
                 </p>
               </div>
+              {doll.colorNote && (
+                <p className="font-script text-xl text-rosa-dark pl-7.5">{doll.colorNote}</p>
+              )}
             </section>
 
             {/* CTA WhatsApp */}

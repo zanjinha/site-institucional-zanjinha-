@@ -141,7 +141,7 @@ export const HeroSection: React.FC = () => {
                   <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-linho-dark shadow-md flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-rosa" />
                     <span className="font-sans text-xs font-semibold text-chocolate">
-                      100% feito à mão
+                      Artesanal
                     </span>
                   </div>
                 </div>
