@@ -28,7 +28,8 @@ export interface Product {
   name: string
   subtitle: string
   shortDescription: string
-  fullDescription: string
+  /** Descrição em um ou mais parágrafos (array = um parágrafo por item) */
+  fullDescription: string | string[]
   materials: string[]
   dimensions: string
   care: string
@@ -157,19 +158,24 @@ export const PRODUCTS: Product[] = [
   {
     id: 'boneca-puxa-saco',
     name: 'Boneca Puxa-Saco',
-    subtitle: 'Saque com corpo de boneca',
+    subtitle: 'Artesanal - Funcional - Decorativa',
     shortDescription: 'Boneca com saia em formato de saque — guarda e decora ao mesmo tempo.',
-    fullDescription:
-      'A Boneca Puxa-Saco une o charme da boneca artesanal à utilidade de um saque: a saia volumosa abre e guarda pequenos objetos, mantendo o quarto organizado com muito estilo. Uma peça única do ateliê.',
-    materials: [
-      'Saia-saque em algodão encorpado',
-      'Corpo e cabeça em algodão cru',
-      'Cordão interno para fechar o saque',
-      'Enchimento na cabeça e braços',
-      'Detalhes bordados à mão',
+    fullDescription: [
+      'A Boneca Puxa-Saco combina o encanto do artesanato com a praticidade do dia a dia. Sua saia funciona como um compartimento para guardar sacolas e saquinhos, ajudando a manter a cozinha organizada e trazendo um toque especial à decoração.',
+      'Uma peça funcional, charmosa e confeccionada com carinho em cada detalhe.',
     ],
-    dimensions: 'Aprox. 45 cm de altura • saia com boa capacidade interna',
-    care: 'Esvaziar antes da limpeza. Passar o pano úmido apenas no corpo e na cabeça; não lavar o saque na máquina.',
+    materials: [
+      'Saia em algodão, oxford ou chitão',
+      'Corpo e cabeça único em algodão cru',
+      'Cordão interno para abertura e fechamento do compartimento',
+      'Abertura abaixo do avental para facilitar a guarda das sacolas e sacos',
+      'Corpo com enchimento macio.',
+      'Rosto com pintura artesanal à mão.',
+    ],
+    dimensions:
+      'Aproximadamente 55 cm de altura. Saia com bom espaço interno para armazenar sacolas.',
+    care: 'Esvaziar antes da limpeza.',
+    colorNote: ['Não lavar na máquina.', 'Lavar à mão, delicadamente, com sabão neutro.'],
     image: puxaSacoImg,
     accentColor: '#5B4036',
   },

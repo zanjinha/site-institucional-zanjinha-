@@ -125,9 +125,14 @@ export default function DollDetailsPage() {
               <p className="font-script text-2xl text-terracotta">{doll.subtitle}</p>
             </header>
 
-            <p className="text-base sm:text-lg text-chocolate/80 leading-relaxed">
-              {doll.fullDescription}
-            </p>
+            {(Array.isArray(doll.fullDescription)
+              ? doll.fullDescription
+              : [doll.fullDescription]
+            ).map((paragraph) => (
+              <p key={paragraph} className="text-base sm:text-lg text-chocolate/80 leading-relaxed">
+                {paragraph}
+              </p>
+            ))}
 
             {/* Materiais */}
             <section aria-labelledby="materiais-titulo">
