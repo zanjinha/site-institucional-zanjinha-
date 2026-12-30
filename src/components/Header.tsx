@@ -113,10 +113,13 @@ export const Header: React.FC<HeaderProps> = ({ onOrderClick }) => {
             className="group flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rosa rounded-lg py-1 px-1.5"
             aria-label="Zanjinha - Início"
           >
-            <span className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-chocolate group-hover:text-rosa transition-colors">
-              Zanjinha
-            </span>
-            <StitchedHeart className="w-5 h-5 text-rosa group-hover:scale-110 transition-transform" />
+            <img
+              src="https://dagtlwojkqyivnjgveda.supabase.co/storage/v1/object/public/message-attachments/0bf9e6f9-37b3-47f4-a088-69fc8489239d/nova-logo-zanjinha-d536f.png"
+              alt=""
+              width={1536}
+              height={1024}
+              className="h-10 sm:h-12 w-auto mix-blend-multiply transition-transform group-hover:scale-[1.02]"
+            />
           </a>
 
           {/* Center Navigation (Desktop) */}

@@ -31,8 +31,8 @@ export const SocialMediaSection: React.FC = () => {
           </h2>
 
           <p className="text-base sm:text-lg text-chocolate/80 max-w-2xl mx-auto leading-relaxed reveal">
-            Acompanhe a Zanjinha e veja cada boneca nascer: bastidores da costura, tecidos chegando,
-            encomendas prontas e novidades em primeira mão.
+            Venha fazer parte do universo Zanjinha! Conheça nossas bonecas, inspire-se com cada
+            criação e acompanhe as novidades.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">

@@ -1,6 +1,5 @@
 import React from 'react'
 import { Instagram, Facebook, Mail, MessageCircle } from 'lucide-react'
-import { StitchedHeart } from './StitchedHeart'
 import {
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
@@ -26,12 +25,13 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
           {/* Marca */}
           <div className="md:col-span-6 space-y-3">
-            <div className="flex items-center gap-3">
-              <StitchedHeart className="w-8 h-8 text-rosa" />
-              <span className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight">
-                Zanjinha
-              </span>
-            </div>
+            <img
+              src="https://dagtlwojkqyivnjgveda.supabase.co/storage/v1/object/public/message-attachments/0bf9e6f9-37b3-47f4-a088-69fc8489239d/nova-logo-zanjinhatransparente-eee0d.png"
+              alt="Zanjinha - Artesanato com afeto"
+              width={1536}
+              height={1024}
+              className="h-24 sm:h-28 w-auto"
+            />
             <p className="font-script text-xl sm:text-2xl text-rosa-soft leading-snug">
               Artesanato feito com carinho, detalhe por detalhe.
             </p>
